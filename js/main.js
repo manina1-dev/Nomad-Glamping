@@ -2,7 +2,7 @@ let lang = "el";
 
 /* Booking requests by email go through Web3Forms (free). Paste the access key
    you get at web3forms.com here; until then requests go to WhatsApp only. */
-const FORM_KEY = "";
+const FORM_KEY = "5d16b493-4cb4-4d51-8775-84a10c36323d";
 
 /* ---------- Language switch (Greek is the HTML default) ---------- */
 const i18nNodes = [...document.querySelectorAll("[data-en]")];
