@@ -255,8 +255,8 @@ button { font: inherit; }
 .cal-grid .d.booked { background: transparent; color: #9aa4ab; text-decoration: line-through; border-color: transparent; position: relative; }
 .cal-grid .d.booked::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(42, 127, 174, .14) 5px 6px); }
 .cal-grid .d.today { outline: 1px solid var(--accent); outline-offset: -1px; }
-.cal-legend { display: flex; justify-content: center; gap: 28px; margin-top: 26px; font-size: .850rem; }
-.cal-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; margin-top: 26px; font-size: .850rem; }
+.cal-legend > span { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
 .dot { width: 16px; height: 16px; display: inline-block; border: 1px solid var(--line); }
 .dot-free { background: #fff; }
 .dot-booked { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(42, 127, 174, .35) 3px 4px); }
@@ -266,6 +266,44 @@ button { font: inherit; }
   .cal-months { grid-template-columns: 1fr; }
   .cal-months .cal-month + .cal-month { display: none; }
   .cal-grid .d { font-size: .850rem; }
+}
+
+/* Booking request */
+.cal-grid .d.free { cursor: pointer; transition: background .15s, color .15s; }
+.cal-grid .d.free:hover { border-color: var(--accent); }
+.cal-grid .d.co { cursor: pointer; }
+.cal-grid .d.sel-in, .cal-grid .d.sel-out { background: var(--deep); color: #fff; border-color: var(--deep); text-decoration: none; }
+.cal-grid .d.sel-in::after, .cal-grid .d.sel-out::after { display: none; }
+.cal-grid .d.sel-mid { background: #d6e8f3; border-color: #d6e8f3; }
+.dot-sel { background: var(--deep); border-color: var(--deep); }
+.cal-hint { text-align: center; margin: 14px 0 0; font-size: .900rem; color: var(--accent); min-height: 1.500em; }
+.req { max-width: 920px; margin-top: 40px; background: #fff; border: 1px solid var(--line); padding: clamp(22px, 4vw, 40px); }
+.req-dates { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 16px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.req-label { display: block; font-size: .680rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.req-dates strong { font-family: var(--display); font-weight: 300; font-size: 1.450rem; color: var(--ink); }
+.req-clear { background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--ink-soft); font-size: .800rem; text-decoration: underline; text-underline-offset: 4px; }
+.req-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 22px; }
+.req-fields label { display: grid; gap: 6px; font-size: .800rem; letter-spacing: .04em; color: var(--ink-soft); }
+.req-fields input, .req-fields select, .req-fields textarea { font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 11px 12px; width: 100%; }
+.req-fields input:focus, .req-fields select:focus, .req-fields textarea:focus { outline: none; border-color: var(--accent); }
+.req-fields .invalid { border-color: #c0392b; }
+.req-wide { grid-column: 1 / -1; }
+.req-hp { position: absolute; left: -9999px; }
+.req-note { margin: 20px 0 0; font-size: .880rem; text-align: center; }
+.req-error { margin: 12px 0 0; text-align: center; color: #c0392b; font-size: .900rem; }
+.req-actions { margin-top: 20px; }
+.req-done { text-align: center; padding: 12px 0 4px; }
+.req-done h3 { margin-bottom: 10px; }
+.req.sent .req-dates, .req.sent .req-fields, .req.sent .req-note, .req.sent .req-actions { display: none; }
+.avail-alt { align-items: center; margin-top: 28px; }
+.avail-alt > span { font-size: .880rem; width: 100%; text-align: center; }
+.cal.is-empty ~ .req { display: none; }
+@media (max-width: 700px) {
+  .req-dates { grid-template-columns: 1fr 1fr 1fr; }
+  .req-clear { grid-column: 1 / -1; justify-self: start; }
+  .req-dates strong { font-size: 1.050rem; }
+  .req-dates { gap: 12px; }
+  .req-fields { grid-template-columns: 1fr; }
 }
 
 /* Gift card */
