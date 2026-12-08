@@ -1,4 +1,4 @@
-name: Sync Airbnb calendar
+name: Sync calendar (Airbnb + Booking)
 
 on:
   schedule:
@@ -16,13 +16,14 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Check that the calendar link is set
+      - name: Check that a calendar link is set
         id: check
         env:
-          ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          BOOKING_ICAL_URL: ${{ secrets.BOOKING_ICAL_URL }}
         run: |
-          if [ -z "$ICAL_URL" ]; then
-            echo "The AIRBNB_ICAL_URL secret is not set yet, so there is nothing to sync."
+          if [ -z "$AIRBNB_ICAL_URL" ] && [ -z "$BOOKING_ICAL_URL" ]; then
+            echo "No calendar secret is set yet, so there is nothing to sync."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -40,15 +41,27 @@ jobs:
           path: tools
           sparse-checkout: scripts
 
-      - name: Download the Airbnb calendar
+      - name: Download the calendars
         if: steps.check.outputs.skip != 'true'
         env:
-          ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
-        run: curl -fsSL --retry 3 --max-time 60 "$ICAL_URL" -o "$RUNNER_TEMP/airbnb.ics"
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          BOOKING_ICAL_URL: ${{ secrets.BOOKING_ICAL_URL }}
+        run: |
+          # If a calendar that is set cannot be downloaded, stop: never publish its booked dates as free.
+          files=""
+          if [ -n "$AIRBNB_ICAL_URL" ]; then
+            curl -fsSL --retry 3 --max-time 60 "$AIRBNB_ICAL_URL" -o "$RUNNER_TEMP/airbnb.ics"
+            files="$files $RUNNER_TEMP/airbnb.ics"
+          fi
+          if [ -n "$BOOKING_ICAL_URL" ]; then
+            curl -fsSL --retry 3 --max-time 60 -A "Mozilla/5.0 (calendar sync)" "$BOOKING_ICAL_URL" -o "$RUNNER_TEMP/booking.ics"
+            files="$files $RUNNER_TEMP/booking.ics"
+          fi
+          echo "FILES=$files" >> "$GITHUB_ENV"
 
       - name: Keep only the unavailable dates
         if: steps.check.outputs.skip != 'true'
-        run: python3 tools/scripts/ics_to_json.py "$RUNNER_TEMP/airbnb.ics" site/assets/availability.json
+        run: python3 tools/scripts/ics_to_json.py $FILES site/assets/availability.json
 
       - name: Publish if the dates changed
         if: steps.check.outputs.skip != 'true'
@@ -61,5 +74,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update availability from Airbnb"
+          git commit -m "Update availability from Airbnb and Booking"
           git push
