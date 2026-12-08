@@ -364,7 +364,7 @@ button { font: inherit; }
   .nav-left { gap: 0; }
   .wordmark { font-size: .950rem; letter-spacing: .22em; padding-left: .22em; }
   .burger { width: 34px; }
-  .book { padding: 9px 0; font-size: .640rem; letter-spacing: .14em; }
+  .book { padding: 6px 0; font-size: .580rem; letter-spacing: .1em; max-width: 80px; text-align: center; line-height: 1.5; }
   .map-frame { aspect-ratio: 4 / 3; }
   .details div { grid-template-columns: 1fr; gap: 2px; }
   .grid { columns: 2; column-gap: 6px; width: calc(100% - 12px); }
