@@ -1,15 +1,15 @@
-let lang = "el";
+/* Each language has its own page: index.html (Greek) and en/index.html (English). */
+const lang = document.documentElement.lang === "en" ? "en" : "el";
 
 /* Booking requests by email go through Web3Forms (free). Paste the access key
    you get at web3forms.com here; until then requests go to WhatsApp only. */
 const FORM_KEY = "5d16b493-4cb4-4d51-8775-84a10c36323d";
 
-/* ---------- Language switch (Greek is the HTML default) ---------- */
-const i18nNodes = [...document.querySelectorAll("[data-en]")];
-i18nNodes.forEach((n) => { n.dataset.el = n.textContent; });
-const altNodes = [...document.querySelectorAll("img[data-alt-en]")];
-altNodes.forEach((n) => { n.dataset.altEl = n.alt; });
-const langButtons = [...document.querySelectorAll(".lang")];
+document.querySelectorAll(".lang").forEach((a) => a.addEventListener("click", () => {
+  try { localStorage.setItem("lang", a.dataset.lang); } catch (e) { /* ignore */ }
+  a.href = a.getAttribute("href").split("#")[0] + location.hash;
+}));
+
 const moreBtn = document.getElementById("moreBtn");
 const grid = document.getElementById("grid");
 const shots = grid ? [...grid.querySelectorAll("a")] : [];
@@ -20,19 +20,7 @@ function moreLabel() {
   return (lang === "el" ? "Όλες οι φωτογραφίες" : "Show all photos") + ` (${shots.length})`;
 }
 
-function setLang(next) {
-  lang = next;
-  document.documentElement.lang = lang;
-  i18nNodes.forEach((n) => { n.textContent = n.dataset[lang]; });
-  altNodes.forEach((n) => { n.alt = lang === "el" ? n.dataset.altEl : n.dataset.altEn; });
-  langButtons.forEach((b) => {
-    b.textContent = lang === "el" ? "EN" : "ΕΛ";
-    b.setAttribute("aria-label", lang === "el" ? "Switch to English" : "Αλλαγή σε Ελληνικά");
-  });
-  const root = document.documentElement.dataset;
-  document.title = lang === "el"
-    ? (root.titleEl || "Nomad Glamping | Glamping με ιδιωτική πισίνα | Σχοινιάς")
-    : (root.titleEn || "Nomad Glamping | property with private pool | Schinias, Greece");
+{
   const waText = lang === "el"
     ? "Γεια σας! Ενδιαφέρομαι για διαμονή στο Nomad Glamping.\nΗμερομηνίες: \nΆτομα: "
     : "Hello! I am interested in staying at Nomad Glamping.\nDates: \nGuests: ";
@@ -43,21 +31,8 @@ function setLang(next) {
     const text = a.dataset.wa === "gift" ? giftText : waText;
     a.href = "https://wa.me/306974046224?text=" + encodeURIComponent(text);
   });
-  const map = document.querySelector(".map-frame iframe");
-  if (map) {
-    const src = map.getAttribute("src").replace(/hl=(el|en)/, "hl=" + lang);
-    if (src !== map.getAttribute("src")) map.setAttribute("src", src);
-  }
   if (moreBtn) moreBtn.textContent = moreLabel();
-  document.dispatchEvent(new CustomEvent("langchange"));
-  try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
 }
-langButtons.forEach((b) => b.addEventListener("click", () => setLang(lang === "el" ? "en" : "el")));
-
-let saved = null;
-try { saved = localStorage.getItem("lang"); } catch (e) { /* ignore */ }
-const browserEl = (navigator.language || "el").toLowerCase().startsWith("el");
-setLang(saved || (browserEl ? "el" : "en"));
 
 /* ---------- Header & full-screen menu ---------- */
 const nav = document.getElementById("nav");
@@ -90,43 +65,78 @@ if (moreBtn) moreBtn.addEventListener("click", () => {
   if (!opening) document.getElementById("gallery").scrollIntoView();
 });
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox: the photos move on by themselves; arrows, swipe, a tap on either side of the photo or the keys also change them ---------- */
 const box = document.getElementById("lightbox");
 const boxImg = document.getElementById("lbImg");
 const boxCap = document.getElementById("lbCap");
+const boxPlay = document.getElementById("lbPlay");
+const SLIDE_MS = 4000; // how long each photo stays
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 let current = 0;
+let playing = false;
+let slideTimer = 0;
 
-function show(i) {
-  current = (i + shots.length) % shots.length;
-  const thumb = shots[current].querySelector("img");
-  boxImg.src = shots[current].href;
-  boxImg.alt = thumb.alt;
-  boxCap.textContent = `${thumb.alt} · ${current + 1} / ${shots.length}`;
+function queueNext() {
+  clearTimeout(slideTimer);
+  if (playing && box.open && !document.hidden) slideTimer = setTimeout(() => show(current + 1), SLIDE_MS);
 }
-shots.forEach((a, i) => a.addEventListener("click", (e) => {
-  e.preventDefault();
-  show(i);
+function setPlaying(on) {
+  playing = on;
+  box.classList.toggle("playing", on);
+  boxPlay.textContent = on ? (lang === "el" ? "Παύση" : "Pause") : (lang === "el" ? "Αυτόματα" : "Play");
+  queueNext();
+}
+function show(i) {
+  clearTimeout(slideTimer);
+  const n = current = (i + shots.length) % shots.length;
+  const thumb = shots[n].querySelector("img");
+  const put = () => {
+    if (n !== current) return; // another photo was chosen while this one was loading
+    boxImg.src = shots[n].href;
+    boxImg.alt = thumb.alt;
+    boxCap.textContent = `${thumb.alt} · ${n + 1} / ${shots.length}`;
+    if (!calm.matches && boxImg.animate) boxImg.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+    new Image().src = shots[(n + 1) % shots.length].href; // have the next one ready
+    queueNext();
+  };
+  const ready = new Image();
+  ready.onload = ready.onerror = put;
+  ready.src = shots[n].href;
+}
+function openBox(i) {
+  boxImg.removeAttribute("src");
+  boxCap.textContent = "";
   box.showModal();
-}));
+  setPlaying(!calm.matches);
+  show(i);
+}
+shots.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); openBox(i); }));
 extraShots.forEach((a) => a.addEventListener("click", (e) => {
   const i = shots.findIndex((s) => s.getAttribute("href") === a.getAttribute("href"));
   if (i < 0 || !box) return;
   e.preventDefault();
-  show(i);
-  box.showModal();
+  openBox(i);
 }));
 document.getElementById("lbPrev")?.addEventListener("click", () => show(current - 1));
 document.getElementById("lbNext")?.addEventListener("click", () => show(current + 1));
 document.getElementById("lbClose")?.addEventListener("click", () => box.close());
-box?.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+boxPlay?.addEventListener("click", () => setPlaying(!playing));
+box?.addEventListener("close", () => clearTimeout(slideTimer));
+if (box) document.addEventListener("visibilitychange", queueNext);
 
 let touchX = null;
-box?.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+let swiped = false;
+box?.addEventListener("touchstart", (e) => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; swiped = false; }, { passive: true });
 box?.addEventListener("touchend", (e) => {
   if (touchX === null) return;
   const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 35) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
   touchX = null;
+});
+box?.addEventListener("click", (e) => {
+  if (swiped) { swiped = false; return; }
+  if (e.target === boxImg) show(current + (e.clientX < window.innerWidth / 2 ? -1 : 1));
+  else if (e.target === box) box.close();
 });
 
 document.addEventListener("keydown", (e) => {
@@ -139,7 +149,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Reveal on scroll ---------- */
-const revealEls = document.querySelectorAll(".intro-head > *, .duo-main, .duo-side, .only, .specs, .center-head, .room, .hut-copy, .hut-photos, .band-copy, .info-grid, .cal, .gift-grid, .contact-grid, .location, .area-head, .place, .area-cta");
+const revealEls = document.querySelectorAll(".sec-head, .room, .hut-copy, .hut-photos, .band-copy, .info-grid, .gift-grid, .contact-grid, .area-head, .place, .area-cta");
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
@@ -164,7 +174,10 @@ if ("IntersectionObserver" in window) {
   const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const first = new Date(today.getFullYear(), today.getMonth(), 1);
-  let maxAhead = 11;
+  let minAhead = 0; // first month with a free night, so visitors never land on closed months
+  let lastAhead = 11;
+  const oneMonth = window.matchMedia("(max-width: 760px)"); // phones show one month at a time
+  const maxAhead = () => Math.max(minAhead, oneMonth.matches ? lastAhead : lastAhead - 1);
   // Season: first and last night guests can request. Keep in step with Airbnb and Booking.com.
   const OPEN_FROM = "2027-03-15";
   const OPEN_UNTIL = "2027-12-07";
@@ -194,7 +207,7 @@ if ("IntersectionObserver" in window) {
       const date = new Date(y, m, d);
       const k = key(date);
       const cls = date < today ? "past" : (booked.has(k) || (limit && date >= limit)) ? "booked" : "free";
-      const label = cls === "booked" ? (lang === "el" ? "κλεισμένο" : "booked") : cls === "free" ? (lang === "el" ? "διαθέσιμο" : "available") : "";
+      const label = cls === "booked" ? (lang === "el" ? "μη διαθέσιμο" : "not available") : cls === "free" ? (lang === "el" ? "διαθέσιμο" : "available") : "";
       let extra = k === key(today) ? " today" : "";
       const t = date.getTime();
       if (selIn && t === selIn.getTime()) extra += " sel-in";
@@ -212,8 +225,8 @@ if ("IntersectionObserver" in window) {
     const a = new Date(first.getFullYear(), first.getMonth() + offset, 1);
     const b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
     monthsEl.innerHTML = month(a.getFullYear(), a.getMonth()) + month(b.getFullYear(), b.getMonth());
-    prev.disabled = offset <= 0;
-    next.disabled = offset >= maxAhead;
+    prev.disabled = offset <= minAhead;
+    next.disabled = offset >= maxAhead();
     prev.setAttribute("aria-label", lang === "el" ? "Προηγούμενος μήνας" : "Previous month");
     next.setAttribute("aria-label", lang === "el" ? "Επόμενος μήνας" : "Next month");
     updateForm();
@@ -222,8 +235,8 @@ if ("IntersectionObserver" in window) {
   /* ---- date selection ---- */
   const hint = document.getElementById("calHint");
   const T = {
-    el: { pickIn: "Πατήστε την ημερομηνία άφιξης.", pickOut: "Τώρα πατήστε την ημερομηνία αναχώρησης (τουλάχιστον 2 βράδια).", done: "Οι ημερομηνίες σας επιλέχθηκαν. Συμπληρώστε τα στοιχεία σας παρακάτω.", min: "Η ελάχιστη διαμονή είναι 2 βράδια.", gap: "Κάποιες από αυτές τις μέρες είναι κλεισμένες. Διαλέξτε άλλη ημερομηνία." },
-    en: { pickIn: "Tap your arrival date.", pickOut: "Now tap your departure date (at least 2 nights).", done: "Your dates are selected. Fill in your details below.", min: "The minimum stay is 2 nights.", gap: "Some of those days are booked. Please choose another date." },
+    el: { pickIn: "Πατήστε την ημερομηνία άφιξης.", pickOut: "Τώρα πατήστε την ημερομηνία αναχώρησης (τουλάχιστον 2 βράδια).", done: "Οι ημερομηνίες σας επιλέχθηκαν. Συμπληρώστε τα στοιχεία σας παρακάτω.", min: "Η ελάχιστη διαμονή είναι 2 βράδια.", gap: "Κάποιες από αυτές τις μέρες δεν είναι διαθέσιμες. Διαλέξτε άλλη ημερομηνία." },
+    en: { pickIn: "Tap your arrival date.", pickOut: "Now tap your departure date (at least 2 nights).", done: "Your dates are selected. Fill in your details below.", min: "The minimum stay is 2 nights.", gap: "Some of those days are not available. Please choose another date." },
   };
   let hintKey = "pickIn";
   const setHint = (k) => { hintKey = k; if (hint) hint.textContent = T[lang][k]; };
@@ -287,28 +300,35 @@ if ("IntersectionObserver" in window) {
       // WhatsApp must open straight from the click, or the browser may block it.
       window.open("https://wa.me/306974046224?text=" + encodeURIComponent(text), "_blank", "noopener");
 
-      if (FORM_KEY) {
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: FORM_KEY, subject: `Αίτημα κράτησης: ${d.checkin} – ${d.checkout} (${d.guests} άτομα)`,
-            from_name: "Nomad Glamping – site", replyto: d.email,
-            "Άφιξη": d.checkin, "Αναχώρηση": d.checkout, "Βράδια": d.nights, "Άτομα": d.guests,
-            "Όνομα": d.name, "Τηλέφωνο": d.phone, "Email": d.email, "Μήνυμα": d.message || "-",
-          }),
-        }).catch(() => {});
-      }
-      form.classList.add("sent");
-      $("reqDone").hidden = false;
+      const done = (sent) => {
+        if (!sent) $("reqDoneText").textContent = lang === "el"
+          ? "Το email δεν στάλθηκε. Πατήστε αποστολή στο WhatsApp που άνοιξε ή καλέστε μας στο +30 697 404 6224."
+          : "The email could not be sent. Please press send in the WhatsApp window that opened, or call us on +30 697 404 6224.";
+        form.classList.add("sent");
+        $("reqDone").hidden = false;
+        $("reqDone").focus();
+      };
+      if (!FORM_KEY) { done(false); return; }
+      const send = $("reqSend");
+      send.disabled = true;
+      // The whole request goes in "message": mails with Greek field names arrived without their text.
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: FORM_KEY, subject: `Nomad Glamping – Αίτημα κράτησης: ${d.checkin} – ${d.checkout} (${d.guests} άτομα)`,
+          from_name: "Nomad Glamping – site", replyto: d.email,
+          name: d.name, email: d.email, phone: d.phone, message: text,
+        }),
+      }).then((r) => done(r.ok), () => done(false)).finally(() => { send.disabled = false; });
     });
   }
 
   function showEmpty() { cal.classList.add("is-empty"); empty.hidden = false; }
 
-  prev.addEventListener("click", () => { if (offset > 0) { offset--; render(); } });
-  next.addEventListener("click", () => { if (offset < maxAhead) { offset++; render(); } });
-  document.addEventListener("langchange", () => { render(); updateForm(); });
+  prev.addEventListener("click", () => { if (offset > minAhead) { offset--; render(); } });
+  next.addEventListener("click", () => { if (offset < maxAhead()) { offset++; render(); } });
+  oneMonth.addEventListener("change", () => { offset = Math.min(offset, maxAhead()); render(); });
 
   const remote = "https://raw.githubusercontent.com/manina1-dev/Nomad-Glamping/gh-pages/assets/availability.json";
   const load = (url) => fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -325,7 +345,17 @@ if ("IntersectionObserver" in window) {
     const lastOpen = parseKey(OPEN_UNTIL);
     limit = new Date(lastOpen.getFullYear(), lastOpen.getMonth(), lastOpen.getDate() + 1);
     const months = (lastOpen.getFullYear() - first.getFullYear()) * 12 + lastOpen.getMonth() - first.getMonth();
-    maxAhead = Math.max(0, Math.min(11, months - 1));
+    lastAhead = Math.max(0, months);
+    for (let d = new Date(today); d < limit; d.setDate(d.getDate() + 1)) {
+      if (freeNight(d)) { minAhead = (d.getFullYear() - first.getFullYear()) * 12 + d.getMonth() - first.getMonth(); break; }
+    }
+    offset = Math.min(minAhead, maxAhead());
+    const season = document.getElementById("calSeason");
+    if (season && limit > today) {
+      const say = (k) => parseKey(k).toLocaleDateString(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+      season.textContent = lang === "el" ? `Δεχόμαστε επισκέπτες από ${say(OPEN_FROM)} έως ${say(OPEN_UNTIL)}.` : `We are open from ${say(OPEN_FROM)} to ${say(OPEN_UNTIL)}.`;
+      season.hidden = false;
+    }
     render();
   }).catch(showEmpty);
 })();
