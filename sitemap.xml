@@ -1,13 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.nomadglamping.gr/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <image:image><image:loc>https://www.nomadglamping.gr/assets/photos/nomad-19.jpg</image:loc></image:image>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.nomadglamping.gr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nomadglamping.gr/en/"/>
+    <image:image><image:loc>https://www.nomadglamping.gr/assets/photos/nomad-06.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.nomadglamping.gr/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.nomadglamping.gr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nomadglamping.gr/en/"/>
+    <image:image><image:loc>https://www.nomadglamping.gr/assets/photos/nomad-06.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.nomadglamping.gr/around.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.nomadglamping.gr/around.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nomadglamping.gr/en/around.html"/>
+    <image:image><image:loc>https://www.nomadglamping.gr/assets/photos/nomad-54.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.nomadglamping.gr/en/around.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.nomadglamping.gr/around.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nomadglamping.gr/en/around.html"/>
     <image:image><image:loc>https://www.nomadglamping.gr/assets/photos/nomad-54.jpg</image:loc></image:image>
   </url>
 </urlset>

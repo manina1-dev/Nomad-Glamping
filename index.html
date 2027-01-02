@@ -3,282 +3,303 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nomad Glamping | Glamping με ιδιωτική πισίνα | Σχοινιάς</title>
-  <meta name="description" content="Nomad Glamping στον Σχοινιά: μία μόνο σκηνή, σε έναν ιδιωτικό χώρο με δική της πισίνα, κουζίνα και μπάνιο, αποκλειστικά για εσάς και την παρέα σας (έως έξι επισκέπτες).">
-  <meta property="og:title" content="Nomad Glamping | property with private pool | Schinias, Greece">
-  <meta property="og:description" content="A single tent on its own private grounds in Schinias, with its own pool, kitchen and bathroom, just for you and up to five companions.">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("lang") || (navigator.language || "el").slice(0, 2).toLowerCase();
+        if (l !== "el" && !/bot|crawl|spider|google|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) location.replace("en/" + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+  <title>Nomad Glamping | Σκηνή με ιδιωτική πισίνα στον Σχοινιά</title>
+  <meta name="description" content="Μία σκηνή στον Σχοινιά με δική της πισίνα, υπαίθρια κουζίνα και μπάνιο, για έως 6 άτομα. Χωρίς άλλους επισκέπτες. Δείτε διαθεσιμότητα και στείλτε αίτημα.">
+  <meta property="og:title" content="Nomad Glamping | Σκηνή με ιδιωτική πισίνα στον Σχοινιά">
+  <meta property="og:description" content="Μία σκηνή στον Σχοινιά με δική της πισίνα, υπαίθρια κουζίνα και μπάνιο, για έως 6 άτομα. Χωρίς άλλους επισκέπτες. Δείτε διαθεσιμότητα και στείλτε αίτημα.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://www.nomadglamping.gr/assets/photos/nomad-19.jpg">
+  <meta property="og:image" content="https://www.nomadglamping.gr/assets/photos/nomad-06.jpg">
   <meta property="og:url" content="https://www.nomadglamping.gr/">
   <meta property="og:site_name" content="Nomad Glamping">
+  <meta property="og:locale" content="el_GR">
   <link rel="canonical" href="https://www.nomadglamping.gr/">
+  <link rel="alternate" hreflang="el" href="https://www.nomadglamping.gr/">
+  <link rel="alternate" hreflang="en" href="https://www.nomadglamping.gr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.nomadglamping.gr/en/">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/photos/nomad-19.jpg">
-  <link rel="stylesheet" href="css/style.css?v=20261208f">
+  <link rel="preload" as="image" href="assets/photos/nomad-06.jpg">
+  <link rel="stylesheet" href="css/style.css?v=20270102b">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Nomad Glamping","url":"https://www.nomadglamping.gr","telephone":"+306974046224","checkinTime":"15:00","checkoutTime":"12:00","petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],"sameAs":["https://www.instagram.com/nomadglampinggr/","https://www.airbnb.co.uk/rooms/936764506014377549","https://www.booking.com/hotel/gr/nomad-glamping.html"],"address":{"@type":"PostalAddress","streetAddress":"Anexartisias 98","addressLocality":"Schinias","postalCode":"19007","addressCountry":"GR"}}
   </script>
 </head>
 <body>
-  <a class="skip" href="#main" data-en="Skip to content">Μετάβαση στο περιεχόμενο</a>
+  <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
 
   <header class="nav" id="nav">
-    <div class="nav-left">
-      <button class="burger" id="navToggle" aria-expanded="false" aria-controls="menu" aria-label="Μενού">
-        <span></span><span></span>
-      </button>
-      <span class="nav-place" data-en="Schinias, Greece">Σχοινιάς, Αττική</span>
-    </div>
-    <a class="wordmark" href="#top" aria-label="Nomad Glamping">Nomad Glamping</a>
+    <button class="burger" id="navToggle" aria-expanded="false" aria-controls="menu" aria-label="Μενού"><span></span><span></span></button>
+    <a class="wordmark" href="#top">Nomad Glamping</a>
     <div class="nav-right">
-      <button class="lang" id="lang" aria-label="Switch to English">EN</button>
-      <a class="book" href="#contact" data-en="Book &amp; questions">Κράτηση &amp; ερωτήσεις</a>
+      <a class="lang" href="en/" hreflang="en" data-lang="en" aria-label="Switch to English">EN</a>
+      <a class="book" href="#availability">Κράτηση</a>
     </div>
   </header>
 
   <div class="menu" id="menu" hidden>
     <nav class="menu-links">
-      <a href="#about" data-en="The place">Ο χώρος</a>
-      <a href="#amenities" data-en="Amenities">Παροχές</a>
-      <a href="#hut" data-en="Day Bed Lounge">Day Bed Lounge</a>
-      <a href="#gallery" data-en="Gallery">Φωτογραφίες</a>
-      <a href="#location" data-en="Location">Τοποθεσία</a>
-      <a href="around.html" data-en="Around Nomad">Γύρω από το Nomad</a>
-      <a href="#availability" data-en="Availability">Διαθεσιμότητα</a>
-      <a href="#info" data-en="Good to know">Καλό να ξέρετε</a>
-      <a href="#contact" data-en="Book &amp; questions">Κράτηση &amp; ερωτήσεις</a>
-      <a href="#gift" data-en="Gift card">Δωροκάρτα</a>
+      <a href="#tent">Η σκηνή</a>
+      <a href="#availability">Διαθεσιμότητα</a>
+      <a href="#amenities">Ο χώρος</a>
+      <a href="#gallery">Φωτογραφίες</a>
+      <a href="#info">Καλό να ξέρετε</a>
+      <a href="around.html">Γύρω από το Nomad</a>
+      <a href="#gift">Δωροκάρτα</a>
+      <a href="#contact">Επικοινωνία &amp; χάρτης</a>
     </nav>
     <div class="menu-foot">
-      <button class="lang lang-m" aria-label="Switch to English">EN</button>
       <a href="tel:+306974046224">+30 697 404 6224</a>
       <a class="ig-link" href="https://www.instagram.com/nomadglampinggr/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".900"/></svg>@nomadglampinggr</a>
-      <span data-en="Anexartisias 98, Schinias 190 07, Greece">Ανεξαρτησίας 98, Σχοινιάς 190&nbsp;07</span>
     </div>
   </div>
 
   <main id="main">
     <section class="hero" id="top">
-      <img class="hero-img" src="assets/photos/nomad-19.jpg" width="1800" height="1200" alt="Η πισίνα και η πέργκολα" data-alt-en="Pool and pergola" fetchpriority="high">
-      <div class="hero-copy">
-        <p class="kicker" data-en="One tent · Only for you">Μία σκηνή · Μόνο για εσάς</p>
-        <h1 data-en="Life under canvas">Ζωή κάτω από το πανί</h1>
+      <img class="hero-img" src="assets/photos/nomad-06.jpg" width="1800" height="1200" alt="Η σκηνή φωτισμένη το σούρουπο, δίπλα στην πισίνα" fetchpriority="high">
+      <div class="hero-copy wrap">
+        <h1>Ζωή κάτω από το πανί</h1>
+        <p>Μία σκηνή στον Σχοινιά με δική της πισίνα, για έως 6&nbsp;άτομα. Όλος ο χώρος είναι δικός σας.</p>
+        <a class="btn btn-white" href="#availability">Δείτε διαθεσιμότητα</a>
       </div>
-      <a class="scroll-cue" href="#about" aria-label="Συνέχεια">
-        <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M6 9l6-6 6 6M6 31l6 6 6-6"/><circle cx="12" cy="20" r="3.500"/></svg>
-      </a>
     </section>
 
-    <section class="intro" id="about">
-      <div class="wrap intro-head">
-        <h2 data-en="Welcome to Nomad Glamping, where adventure meets luxury">Καλώς ήρθατε στο Nomad Glamping, εκεί όπου η περιπέτεια συναντά την πολυτέλεια</h2>
-        <p data-en="Nomad is a single tent on its own private grounds in Schinias. The pool, the Day Bed Lounge, the outdoor kitchen, the bathroom and every corner of the place are yours alone, for up to six guests.">Το Nomad είναι μία και μοναδική σκηνή, σε έναν ιδιωτικό χώρο στον Σχοινιά. Η πισίνα, το Day Bed Lounge, η υπαίθρια κουζίνα, το μπάνιο και κάθε γωνιά του χώρου είναι μόνο για εσάς, για έως έξι επισκέπτες.</p>
-      </div>
-
-      <div class="duo">
-        <figure class="duo-main">
-          <img src="assets/photos/nomad-03.jpg" width="1800" height="1200" loading="lazy" alt="Η σκηνή και η πισίνα στο ηλιοβασίλεμα" data-alt-en="Tent and pool at sunset">
+    <section class="tent" id="tent">
+      <div class="tent-stage">
+        <figure class="step">
+          <div class="shot"><img src="assets/photos/nomad-51.jpg" width="1200" height="799" alt="Η σκηνή από μπροστά, με την πόρτα ανοιχτή και τα φώτα αναμμένα"></div>
+          <figcaption class="step-text">
+            <h2>Μπείτε μέσα</h2>
+            <p>Βράδυ στον Σχοινιά: τα φώτα ανάβουν, η πισίνα φέγγει και η πόρτα της σκηνής είναι ανοιχτή.</p>
+          </figcaption>
         </figure>
-        <div class="duo-side">
-          <p data-en="Indulge in the beauty of nature while enjoying all the comforts of home. Come explore the great outdoors with us and create unforgettable memories.">Απολαύστε την ομορφιά της φύσης με όλες τις ανέσεις του σπιτιού. Ελάτε να εξερευνήσετε μαζί μας τη ζωή στην ύπαιθρο και να φτιάξετε αξέχαστες αναμνήσεις.</p>
-          <img src="assets/thumbs/nomad-44.jpg" width="480" height="720" loading="lazy" alt="Ποτήρι και κεράσια δίπλα στην πισίνα" data-alt-en="A glass and cherries by the pool">
+        <figure class="step">
+          <div class="shot"><img src="assets/photos/nomad-57.jpg" width="1200" height="800" loading="lazy" alt="Το εσωτερικό της σκηνής με ξύλινο πάτωμα και τα κρεβάτια στο βάθος"></div>
+          <figcaption class="step-text">
+            <h3>Ένα δωμάτιο από πανί</h3>
+            <p>Ξύλινο πάτωμα, κλιματισμός και γρήγορο δωρεάν internet, με χώρο για έως έξι άτομα.</p>
+          </figcaption>
+        </figure>
+        <figure class="step">
+          <div class="shot"><img src="assets/photos/nomad-07.jpg" width="1800" height="1200" loading="lazy" alt="Τα κρεβάτια κάτω από το ανοιχτό πανί"></div>
+          <figcaption class="step-text">
+            <h3>Και μετά, ύπνος</h3>
+            <p>Άνετα κρεβάτια κάτω από το πανί. Το πρωί, η πισίνα είναι ακριβώς απέξω.</p>
+          </figcaption>
+        </figure>
+        <div class="tent-nav" role="group" aria-label="Σημεία της σκηνής" hidden>
+          <button type="button">Έξω</button>
+          <button type="button">Μέσα</button>
+          <button type="button">Κρεβάτια</button>
         </div>
       </div>
+    </section>
 
-      <div class="wrap only">
-        <p class="only-line" data-en="One tent. One place. Only for you.">Μία σκηνή. Ένας χώρος. Μόνο για εσάς.</p>
-        <p class="only-sub" data-en="There are no other tents and no other guests. For as long as you stay, all of Nomad is yours.">Δεν υπάρχουν άλλες σκηνές ούτε άλλοι επισκέπτες. Για όσο μένετε, όλο το Nomad είναι δικό σας.</p>
+    <section class="avail" id="availability">
+      <div class="wrap sec-head">
+        <h2>Διαλέξτε ημερομηνίες</h2>
+        <p>Το ημερολόγιο ενημερώνεται αυτόματα από το Airbnb και το Booking. Στείλτε μας αίτημα και θα σας απαντήσουμε με την τιμή.</p>
+        <p class="season" id="calSeason" hidden></p>
       </div>
-
-      <ul class="wrap specs">
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2 2.500 2 5 2M3 27c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2 2.500 2 5 2M10 19V6a3 3 0 0 1 6 0M22 19V6a3 3 0 0 0-6 0M10 10h12M10 15h12"/></svg>
-          <span data-en="Private swimming pool">Ιδιωτική πισίνα</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3"/><path d="M3 26c0-4.400 3.600-8 8-8s8 3.600 8 8M18 19.500c1.200-.900 2.500-1.500 4-1.500 3.900 0 7 3.100 7 7"/></svg>
-          <span data-en="Up to 6 guests">Έως 6 επισκέπτες</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 3 27h8l5-10 5 10h8z"/></svg>
-          <span data-en="A single tent, no other guests">Μία μόνο σκηνή, χωρίς άλλους επισκέπτες</span>
-        </li>
-      </ul>
+      <div class="wrap cal" id="cal">
+        <div class="cal-nav">
+          <button class="cal-btn" id="calPrev" type="button" aria-label="Προηγούμενος μήνας">‹</button>
+          <button class="cal-btn" id="calNext" type="button" aria-label="Επόμενος μήνας">›</button>
+        </div>
+        <div class="cal-months" id="calMonths"></div>
+        <div class="cal-legend">
+          <span><i class="dot dot-free"></i><span>Διαθέσιμο</span></span>
+          <span><i class="dot dot-booked"></i><span>Μη διαθέσιμο</span></span>
+          <span><i class="dot dot-sel"></i><span>Οι ημερομηνίες σας</span></span>
+        </div>
+        <p class="cal-hint" id="calHint" aria-live="polite">Πατήστε την ημερομηνία άφιξης.</p>
+        <p class="cal-empty" id="calEmpty" hidden>Το ημερολόγιο δεν εμφανίζεται αυτή τη στιγμή. Δείτε τη διαθεσιμότητα στο Airbnb ή στείλτε μας μήνυμα.</p>
+      </div>
+      <form class="wrap req" id="req" novalidate>
+        <div class="req-dates">
+          <div><span class="req-label">Άφιξη</span><strong id="reqIn">—</strong></div>
+          <div><span class="req-label">Αναχώρηση</span><strong id="reqOut">—</strong></div>
+          <div><span class="req-label">Βράδια</span><strong id="reqNights">—</strong></div>
+          <button class="req-clear" id="reqClear" type="button">Καθαρισμός</button>
+        </div>
+        <div class="req-fields">
+          <label><span>Άτομα</span>
+            <select name="guests" id="reqGuests" required>
+              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            </select>
+          </label>
+          <label><span>Ονοματεπώνυμο</span><input name="name" id="reqName" autocomplete="name" required></label>
+          <label><span>Τηλέφωνο</span><input name="phone" id="reqPhone" type="tel" autocomplete="tel" required></label>
+          <label><span>Email</span><input name="email" id="reqEmail" type="email" autocomplete="email" required></label>
+          <label class="req-wide"><span>Μήνυμα (προαιρετικό)</span><textarea name="message" id="reqMsg" rows="3"></textarea></label>
+          <input type="checkbox" name="botcheck" class="req-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <p class="req-note">Το αίτημα δεν αποτελεί επιβεβαιωμένη κράτηση. Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή για τις ημερομηνίες σας.</p>
+        <p class="req-error" id="reqError" role="alert" hidden></p>
+        <div class="center-actions req-actions">
+          <button class="btn btn-solid" id="reqSend" type="submit">Αποστολή αιτήματος</button>
+        </div>
+        <div class="req-done" id="reqDone" tabindex="-1" hidden>
+          <h3>Ευχαριστούμε!</h3>
+          <p id="reqDoneText">Λάβαμε το αίτημά σας και θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή. Αν άνοιξε το WhatsApp, μπορείτε να πατήσετε αποστολή και εκεί.</p>
+        </div>
+      </form>
+      <div class="wrap avail-alt">
+        <span>Ή κλείστε από εδώ:</span>
+        <a href="https://www.airbnb.co.uk/rooms/936764506014377549" target="_blank" rel="noopener">Airbnb</a>
+        <a href="https://www.booking.com/hotel/gr/nomad-glamping.html" target="_blank" rel="noopener">Booking.com</a>
+        <a data-wa href="https://wa.me/306974046224" target="_blank" rel="noopener">Ρωτήστε στο WhatsApp</a>
+      </div>
     </section>
 
     <section class="amenities" id="amenities">
-      <div class="wrap center-head">
-        <p class="kicker" data-en="Our amenities">Παροχές</p>
-        <h2 data-en="Your stay at Nomad">Η διαμονή σας στο Nomad</h2>
-        <p class="sub" data-en="Everything you need for a comfortable stay, and all of it just for you.">Όλα όσα χρειάζεστε για μια άνετη διαμονή, και όλα μόνο για εσάς.</p>
+      <div class="wrap sec-head">
+        <h2>Μόνο εσείς και η παρέα σας</h2>
+        <p>Δεν υπάρχουν άλλες σκηνές ούτε άλλοι επισκέπτες. Για όσο μένετε, όλο το Nomad είναι δικό σας.</p>
       </div>
       <div class="wrap rooms">
-        <article class="room">
-          <div class="room-img">
-            <img src="assets/thumbs/nomad-23.jpg" width="480" height="720" loading="lazy" alt="Η ιδιωτική πισίνα μπροστά στη σκηνή" data-alt-en="The private pool in front of the tent">
-            <span class="room-no">01</span>
-            <h3 data-en="Private pool">Ιδιωτική πισίνα</h3>
+        <article class="room room-wide">
+          <img src="assets/photos/nomad-04.jpg" width="1800" height="1200" loading="lazy" alt="Η πισίνα και η πέργκολα το σούρουπο">
+          <div class="room-copy">
+            <h3>Η πισίνα</h3>
+            <ul>
+              <li>Ιδιωτική, δίπλα στη σκηνή</li>
+              <li>Μαξιλάρες, ομπρέλα και αιώρα</li>
+              <li>Πετσέτες θαλάσσης</li>
+            </ul>
           </div>
-          <ul>
-            <li data-en="A private swimming pool, just for you">Ιδιωτική πισίνα, μόνο για εσάς</li>
-            <li data-en="Beanbags, parasol and hammock by the water">Μαξιλάρες, ομπρέλα και αιώρα δίπλα στο νερό</li>
-            <li data-en="Beach towels supplied">Πετσέτες θαλάσσης</li>
-          </ul>
         </article>
         <article class="room">
-          <div class="room-img">
-            <img src="assets/thumbs/nomad-08.jpg" width="720" height="480" loading="lazy" alt="Τα κρεβάτια της σκηνής" data-alt-en="Beds inside the tent">
-            <span class="room-no">02</span>
-            <h3 data-en="The tent">Η σκηνή</h3>
+          <img src="assets/thumbs/nomad-17.jpg" width="720" height="480" loading="lazy" alt="Ο πάγκος της υπαίθριας κουζίνας">
+          <div class="room-copy">
+            <h3>Υπαίθρια κουζίνα</h3>
+            <ul>
+              <li>Ψυγείο και καταψύκτης</li>
+              <li>Εστίες και καφετιέρες</li>
+              <li>Ηλεκτρικό μπάρμπεκιου</li>
+            </ul>
           </div>
-          <ul>
-            <li data-en="Full air conditioning">Πλήρης κλιματισμός</li>
-            <li data-en="Comfortable beds">Άνετα κρεβάτια</li>
-            <li data-en="Free hi-speed internet throughout">Δωρεάν γρήγορο internet σε όλο τον χώρο</li>
-          </ul>
         </article>
         <article class="room">
-          <div class="room-img">
-            <img src="assets/thumbs/nomad-10.jpg" width="720" height="480" loading="lazy" alt="Το μπάνιο" data-alt-en="The bathroom">
-            <span class="room-no">03</span>
-            <h3 data-en="Bathroom">Μπάνιο</h3>
+          <img src="assets/thumbs/nomad-10.jpg" width="720" height="480" loading="lazy" alt="Το μπάνιο">
+          <div class="room-copy">
+            <h3>Μπάνιο</h3>
+            <ul>
+              <li>Σε ξεχωριστό χώρο, έξω από τη σκηνή</li>
+              <li>Πετσέτες και είδη περιποίησης</li>
+            </ul>
           </div>
-          <ul>
-            <li data-en="Separate toilet block for your exclusive use">Ξεχωριστός χώρος μπάνιου, αποκλειστικά για εσάς</li>
-            <li data-en="Toiletries and towels supplied">Είδη περιποίησης και πετσέτες</li>
-          </ul>
         </article>
-        <article class="room">
-          <div class="room-img">
-            <img src="assets/thumbs/nomad-17.jpg" width="720" height="480" loading="lazy" alt="Ο πάγκος της υπαίθριας κουζίνας" data-alt-en="Outdoor kitchen counter">
-            <span class="room-no">04</span>
-            <h3 data-en="Outdoor kitchen">Υπαίθρια κουζίνα</h3>
-          </div>
-          <ul>
-            <li data-en="Refrigerator and freezer">Ψυγείο και καταψύκτης</li>
-            <li data-en="Countertop hobs and coffee makers">Επιτραπέζιες εστίες και καφετιέρες</li>
-            <li data-en="Electric barbeque">Ηλεκτρικό μπάρμπεκιου</li>
-          </ul>
-        </article>
-      </div>
-      <div class="wrap center-actions">
-        <a class="btn btn-line" href="#gallery" data-en="See the photos">Δείτε τις φωτογραφίες</a>
-        <a class="btn btn-solid" href="#contact" data-en="Book &amp; questions">Κράτηση &amp; ερωτήσεις</a>
       </div>
     </section>
 
     <section class="hut" id="hut">
       <div class="wrap hut-grid">
         <div class="hut-copy">
-          <p class="kicker" data-en="Day Bed Lounge">Day Bed Lounge</p>
-          <h2 data-en="A shady corner to unwind">Μια γωνιά για ξεκούραση στη σκιά</h2>
-          <p data-en="At the lower end of the pool we've set up the Day Bed Lounge, a cool, shaded space with two day beds, where you can stretch out after a swim, read a book or simply rest through the hottest hours of the day.">Στην κάτω μεριά της πισίνας έχουμε στήσει το Day Bed Lounge, έναν σκιερό, δροσερό χώρο με δύο day beds, για να ξαπλώσετε μετά το μπάνιο, να διαβάσετε ένα βιβλίο ή απλώς να ξεκουραστείτε τις πιο ζεστές ώρες της μέρας.</p>
-          <p data-en="In the evening, with the lights on, it becomes the most atmospheric corner of Nomad. And like everything else here, it is just for you.">Το βράδυ, με τα φωτάκια αναμμένα, γίνεται η πιο ατμοσφαιρική γωνιά του Nomad. Και όπως όλα εδώ, είναι μόνο για εσάς.</p>
+          <h2>Day Bed Lounge</h2>
+          <p>Στην κάτω μεριά της πισίνας υπάρχει μια σκιερή, δροσερή γωνιά με δύο day beds. Ξαπλώστε μετά το μπάνιο, διαβάστε ένα βιβλίο ή περάστε εκεί τις πιο ζεστές ώρες της μέρας.</p>
+          <p>Το βράδυ ανάβουν τα φωτάκια.</p>
         </div>
         <div class="hut-photos">
-          <a class="hut-shot hut-main" href="assets/photos/nomad-71.jpg"><img src="assets/thumbs/nomad-71.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge μέσα στη μέρα, με τα δύο day beds" data-alt-en="The Day Bed Lounge by day, with its two day beds"></a>
-          <a class="hut-shot" href="assets/photos/nomad-72.jpg"><img src="assets/thumbs/nomad-72.jpg" width="540" height="720" loading="lazy" alt="Day bed στη σκιά του Day Bed Lounge" data-alt-en="A day bed in the shade of the Day Bed Lounge"></a>
-          <a class="hut-shot" href="assets/photos/nomad-75.jpg"><img src="assets/thumbs/nomad-75.jpg" width="540" height="720" loading="lazy" alt="Θέα από το Day Bed Lounge προς τη φωτισμένη πισίνα" data-alt-en="View from the Day Bed Lounge to the lit pool"></a>
-          <a class="hut-shot" href="assets/photos/nomad-73.jpg"><img src="assets/thumbs/nomad-73.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge το βράδυ, με τα φωτιστικά αναμμένα" data-alt-en="The Day Bed Lounge at night, with the lights on"></a>
-          <a class="hut-shot" href="assets/photos/nomad-74.jpg"><img src="assets/thumbs/nomad-74.jpg" width="540" height="720" loading="lazy" alt="Η είσοδος του Day Bed Lounge το βράδυ" data-alt-en="The entrance to the Day Bed Lounge at night"></a>
+          <a class="hut-shot hut-main" href="assets/photos/nomad-71.jpg"><img src="assets/thumbs/nomad-71.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge μέσα στη μέρα, με τα δύο day beds"></a>
+          <a class="hut-shot" href="assets/photos/nomad-72.jpg"><img src="assets/thumbs/nomad-72.jpg" width="540" height="720" loading="lazy" alt="Day bed στη σκιά του Day Bed Lounge"></a>
+          <a class="hut-shot" href="assets/photos/nomad-75.jpg"><img src="assets/thumbs/nomad-75.jpg" width="540" height="720" loading="lazy" alt="Θέα από το Day Bed Lounge προς τη φωτισμένη πισίνα"></a>
+          <a class="hut-shot" href="assets/photos/nomad-73.jpg"><img src="assets/thumbs/nomad-73.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge το βράδυ, με τα φωτιστικά αναμμένα"></a>
+          <a class="hut-shot" href="assets/photos/nomad-74.jpg"><img src="assets/thumbs/nomad-74.jpg" width="540" height="720" loading="lazy" alt="Η είσοδος του Day Bed Lounge το βράδυ"></a>
         </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <img src="assets/photos/nomad-54.jpg" width="1200" height="900" loading="lazy" alt="Ο Σχοινιάς από ψηλά" data-alt-en="Schinias from above">
-      <div class="band-copy">
-        <p class="kicker" data-en="The Attiki Riviera">Αττική Ριβιέρα</p>
-        <h2 data-en="Luxuriate by our private pool or enjoy the nearby beaches">Χαλαρώστε δίπλα στην ιδιωτική μας πισίνα ή απολαύστε τις κοντινές παραλίες</h2>
-        <a class="btn btn-light" href="around.html" data-en="Things to do nearby">Τι να κάνετε στην περιοχή</a>
       </div>
     </section>
 
     <section class="gallery" id="gallery">
-      <div class="wrap center-head">
-        <p class="kicker" data-en="Gallery">Φωτογραφίες</p>
-        <h2 data-en="A look around">Μια ματιά στον χώρο</h2>
+      <div class="wrap sec-head">
+        <h2>Μια ματιά στον χώρο</h2>
       </div>
       <div class="grid" id="grid">
-        <a href="assets/photos/nomad-06.jpg"><img src="assets/thumbs/nomad-06.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή φωτισμένη δίπλα στην πισίνα" data-alt-en="The tent lit up beside the pool"></a>
-        <a href="assets/photos/nomad-77.jpg"><img src="assets/thumbs/nomad-77.jpg" width="540" height="720" loading="lazy" alt="Η πισίνα με την ομπρέλα και τα πουφ" data-alt-en="The pool with the parasol and beanbags"></a>
-        <a href="assets/photos/nomad-79.jpg"><img src="assets/thumbs/nomad-79.jpg" width="720" height="620" loading="lazy" alt="Η πισίνα ανάμεσα στο πράσινο" data-alt-en="The pool surrounded by greenery"></a>
-        <a href="assets/photos/nomad-81.jpg"><img src="assets/thumbs/nomad-81.jpg" width="540" height="720" loading="lazy" alt="Η πισίνα και η υπαίθρια κουζίνα, με το Day Bed Lounge στο βάθος" data-alt-en="The pool and outdoor kitchen, with the Day Bed Lounge at the far end"></a>
-        <a href="assets/photos/nomad-02.jpg"><img src="assets/thumbs/nomad-02.jpg" width="720" height="540" loading="lazy" alt="Η πισίνα από ψηλά" data-alt-en="The pool from above"></a>
-        <a href="assets/photos/nomad-07.jpg"><img src="assets/thumbs/nomad-07.jpg" width="720" height="480" loading="lazy" alt="Το εσωτερικό της σκηνής" data-alt-en="Inside the tent"></a>
-        <a href="assets/photos/nomad-76.jpg"><img src="assets/thumbs/nomad-76.jpg" width="540" height="720" loading="lazy" alt="Φρούτα και κρασί δίπλα στην πισίνα" data-alt-en="Fruit and wine by the pool"></a>
-        <a href="assets/photos/nomad-82.jpg"><img src="assets/thumbs/nomad-82.jpg" width="540" height="720" loading="lazy" alt="Πουφ και ομπρέλα δίπλα στο Day Bed Lounge" data-alt-en="Beanbags and parasol next to the Day Bed Lounge"></a>
-        <a href="assets/photos/nomad-23.jpg"><img src="assets/thumbs/nomad-23.jpg" width="480" height="720" loading="lazy" alt="Η σκηνή και η πισίνα την ημέρα" data-alt-en="Tent and pool by day"></a>
-        <a href="assets/photos/nomad-73.jpg"><img src="assets/thumbs/nomad-73.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge το βράδυ, με τα φωτιστικά αναμμένα" data-alt-en="The Day Bed Lounge at night, with the lights on"></a>
-        <a href="assets/photos/nomad-78.jpg"><img src="assets/thumbs/nomad-78.jpg" width="540" height="720" loading="lazy" alt="Σκυλάκι δίπλα στην πισίνα" data-alt-en="A little dog by the pool"></a>
-        <a href="assets/photos/nomad-83.jpg"><img src="assets/thumbs/nomad-83.jpg" width="540" height="720" loading="lazy" alt="Κρασί και φρούτα κάτω από την πέργκολα, με θέα την πισίνα" data-alt-en="Wine and fruit under the pergola, looking out to the pool"></a>
-        <a href="assets/photos/nomad-84.jpg"><img src="assets/thumbs/nomad-84.jpg" width="540" height="720" loading="lazy" alt="Ξαπλώστρες ανάμεσα στα φυτά, δίπλα στην πισίνα" data-alt-en="Loungers among the plants by the pool"></a>
-        <a href="assets/photos/nomad-80.jpg"><img src="assets/thumbs/nomad-80.jpg" width="540" height="720" loading="lazy" alt="Κρασί και φρούτα στην άκρη της πισίνας" data-alt-en="Wine and fruit at the edge of the pool"></a>
-        <a href="assets/photos/nomad-71.jpg"><img src="assets/thumbs/nomad-71.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge μέσα στη μέρα, με τα δύο day beds" data-alt-en="The Day Bed Lounge by day, with its two day beds"></a>
-        <a href="assets/photos/nomad-75.jpg"><img src="assets/thumbs/nomad-75.jpg" width="540" height="720" loading="lazy" alt="Θέα από το Day Bed Lounge προς τη φωτισμένη πισίνα" data-alt-en="View from the Day Bed Lounge to the lit pool"></a>
-        <a href="assets/photos/nomad-04.jpg"><img src="assets/thumbs/nomad-04.jpg" width="720" height="480" loading="lazy" alt="Πισίνα και υπαίθρια κουζίνα το σούρουπο" data-alt-en="Pool and outdoor kitchen at dusk"></a>
-        <a href="assets/photos/nomad-08.jpg"><img src="assets/thumbs/nomad-08.jpg" width="720" height="480" loading="lazy" alt="Τα κρεβάτια της σκηνής" data-alt-en="Beds inside the tent"></a>
-        <a href="assets/photos/nomad-14.jpg"><img src="assets/thumbs/nomad-14.jpg" width="720" height="480" loading="lazy" alt="Αιώρα κάτω από την πέργκολα" data-alt-en="Hammock under the pergola"></a>
-        <a href="assets/photos/nomad-10.jpg"><img src="assets/thumbs/nomad-10.jpg" width="720" height="480" loading="lazy" alt="Το μπάνιο" data-alt-en="The bathroom"></a>
-        <a href="assets/photos/nomad-15.jpg"><img src="assets/thumbs/nomad-15.jpg" width="720" height="480" loading="lazy" alt="Αιώρα δίπλα στην πισίνα" data-alt-en="Hammock by the pool"></a>
-        <a href="assets/photos/nomad-09.jpg"><img src="assets/thumbs/nomad-09.jpg" width="720" height="480" loading="lazy" alt="Καθιστικό και κρεβάτια στη σκηνή" data-alt-en="Lounge area and beds in the tent"></a>
-        <a href="assets/photos/nomad-18.jpg"><img src="assets/thumbs/nomad-18.jpg" width="480" height="720" loading="lazy" alt="Τραπεζαρία δίπλα στην πισίνα" data-alt-en="Dining table by the pool"></a>
-        <a href="assets/photos/nomad-01.jpg"><img src="assets/thumbs/nomad-01.jpg" width="480" height="720" loading="lazy" alt="Είσοδος με την πινακίδα Nomad Glamping" data-alt-en="Entrance with the Nomad Glamping sign"></a>
-        <a href="assets/photos/nomad-17.jpg"><img src="assets/thumbs/nomad-17.jpg" width="720" height="480" loading="lazy" alt="Ο πάγκος της υπαίθριας κουζίνας" data-alt-en="Outdoor kitchen counter"></a>
-        <a href="assets/photos/nomad-11.jpg"><img src="assets/thumbs/nomad-11.jpg" width="480" height="720" loading="lazy" alt="Ντους" data-alt-en="Shower"></a>
-        <a href="assets/photos/nomad-19.jpg"><img src="assets/thumbs/nomad-19.jpg" width="720" height="480" loading="lazy" alt="Η πισίνα και η πέργκολα" data-alt-en="Pool and pergola"></a>
-        <a href="assets/photos/nomad-16.jpg"><img src="assets/thumbs/nomad-16.jpg" width="480" height="720" loading="lazy" alt="Στην υπαίθρια κουζίνα" data-alt-en="At the outdoor kitchen"></a>
-        <a href="assets/photos/nomad-03.jpg"><img src="assets/thumbs/nomad-03.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή και η πισίνα στο ηλιοβασίλεμα" data-alt-en="Tent and pool at sunset"></a>
-        <a href="assets/photos/nomad-24.jpg"><img src="assets/thumbs/nomad-24.jpg" width="540" height="720" loading="lazy" alt="Δροσερό ποτό στον ήλιο" data-alt-en="A cool drink in the sun"></a>
-        <a href="assets/photos/nomad-20.jpg"><img src="assets/thumbs/nomad-20.jpg" width="720" height="480" loading="lazy" alt="Υπαίθρια κουζίνα με ψυγείο" data-alt-en="Outdoor kitchen with fridge"></a>
-        <a href="assets/photos/nomad-12.jpg"><img src="assets/thumbs/nomad-12.jpg" width="480" height="720" loading="lazy" alt="Ντους με πετσέτες" data-alt-en="Shower with towels"></a>
-        <a href="assets/photos/nomad-25.jpg"><img src="assets/thumbs/nomad-25.jpg" width="480" height="720" loading="lazy" alt="Καφές και φρούτα στην κουζίνα" data-alt-en="Coffee and fruit in the kitchen"></a>
-        <a href="assets/photos/nomad-21.jpg"><img src="assets/thumbs/nomad-21.jpg" width="480" height="720" loading="lazy" alt="Η κουζίνα κάτω από την πέργκολα" data-alt-en="Kitchen under the pergola"></a>
-        <a href="assets/photos/nomad-28.jpg"><img src="assets/thumbs/nomad-28.jpg" width="480" height="720" loading="lazy" alt="Γραφείο και κλιματιστικό στη σκηνή" data-alt-en="Desk and air conditioning in the tent"></a>
-        <a href="assets/photos/nomad-13.jpg"><img src="assets/thumbs/nomad-13.jpg" width="480" height="720" loading="lazy" alt="Ο χώρος του ντους" data-alt-en="Shower area"></a>
-        <a href="assets/photos/nomad-05.jpg"><img src="assets/thumbs/nomad-05.jpg" width="720" height="480" loading="lazy" alt="Η πινακίδα στην είσοδο" data-alt-en="Sign at the entrance"></a>
-        <a href="assets/photos/nomad-30.jpg"><img src="assets/thumbs/nomad-30.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή με την πισίνα" data-alt-en="The tent with the pool"></a>
-        <a href="assets/photos/nomad-35.jpg"><img src="assets/thumbs/nomad-35.jpg" width="720" height="480" loading="lazy" alt="Χαλάρωση δίπλα στην πισίνα" data-alt-en="Relaxing by the pool"></a>
-        <a href="assets/photos/nomad-36.jpg"><img src="assets/thumbs/nomad-36.jpg" width="540" height="720" loading="lazy" alt="Πισίνα και ξαπλώστρες στο ηλιοβασίλεμα" data-alt-en="Pool and loungers at sunset"></a>
-        <a href="assets/photos/nomad-37.jpg"><img src="assets/thumbs/nomad-37.jpg" width="720" height="540" loading="lazy" alt="Κολύμπι στην πισίνα, από ψηλά" data-alt-en="Swimming in the pool, from above"></a>
-        <a href="assets/photos/nomad-38.jpg"><img src="assets/thumbs/nomad-38.jpg" width="720" height="540" loading="lazy" alt="Η πισίνα από ψηλά" data-alt-en="The pool from above"></a>
-        <a href="assets/photos/nomad-39.jpg"><img src="assets/thumbs/nomad-39.jpg" width="720" height="540" loading="lazy" alt="Η πισίνα από ψηλά, διαγώνια" data-alt-en="The pool from above, at an angle"></a>
-        <a href="assets/photos/nomad-40.jpg"><img src="assets/thumbs/nomad-40.jpg" width="720" height="540" loading="lazy" alt="Σαμπρέλα στην πισίνα, από ψηλά" data-alt-en="A float in the pool, from above"></a>
-        <a href="assets/photos/nomad-41.jpg"><img src="assets/thumbs/nomad-41.jpg" width="540" height="720" loading="lazy" alt="Σκυλάκι δίπλα στην πισίνα" data-alt-en="A little dog by the pool"></a>
-        <a href="assets/photos/nomad-42.jpg"><img src="assets/thumbs/nomad-42.jpg" width="540" height="720" loading="lazy" alt="Σκυλάκι σε μαξιλάρα δίπλα στην πισίνα" data-alt-en="A little dog on a beanbag by the pool"></a>
-        <a href="assets/photos/nomad-44.jpg"><img src="assets/thumbs/nomad-44.jpg" width="480" height="720" loading="lazy" alt="Ποτήρι και κεράσια δίπλα στην πισίνα" data-alt-en="A glass and cherries by the pool"></a>
-        <a href="assets/photos/nomad-45.jpg"><img src="assets/thumbs/nomad-45.jpg" width="480" height="720" loading="lazy" alt="Φρέσκες ντομάτες" data-alt-en="Fresh tomatoes"></a>
-        <a href="assets/photos/nomad-46.jpg"><img src="assets/thumbs/nomad-46.jpg" width="480" height="720" loading="lazy" alt="Ο πάγκος της κουζίνας με λάδι και ντομάτες" data-alt-en="Kitchen counter with oil and tomatoes"></a>
-        <a href="assets/photos/nomad-47.jpg"><img src="assets/thumbs/nomad-47.jpg" width="720" height="480" loading="lazy" alt="Η πέργκολα με τα φωτιστικά" data-alt-en="The pergola with its lights"></a>
-        <a href="assets/photos/nomad-48.jpg"><img src="assets/thumbs/nomad-48.jpg" width="720" height="480" loading="lazy" alt="Πισίνα και πέργκολα το σούρουπο" data-alt-en="Pool and pergola at dusk"></a>
-        <a href="assets/photos/nomad-49.jpg"><img src="assets/thumbs/nomad-49.jpg" width="720" height="480" loading="lazy" alt="Αιώρα και πισίνα το σούρουπο" data-alt-en="Hammock and pool at dusk"></a>
-        <a href="assets/photos/nomad-50.jpg"><img src="assets/thumbs/nomad-50.jpg" width="720" height="480" loading="lazy" alt="Η πισίνα το σούρουπο" data-alt-en="The pool at dusk"></a>
-        <a href="assets/photos/nomad-51.jpg"><img src="assets/thumbs/nomad-51.jpg" width="720" height="479" loading="lazy" alt="Η σκηνή φωτισμένη το σούρουπο" data-alt-en="The tent lit up at dusk"></a>
-        <a href="assets/photos/nomad-52.jpg"><img src="assets/thumbs/nomad-52.jpg" width="720" height="480" loading="lazy" alt="Ο χώρος το βράδυ" data-alt-en="The property at night"></a>
-        <a href="assets/photos/nomad-53.jpg"><img src="assets/thumbs/nomad-53.jpg" width="720" height="540" loading="lazy" alt="Η περιοχή από ψηλά" data-alt-en="The area from above"></a>
-        <a href="assets/photos/nomad-54.jpg"><img src="assets/thumbs/nomad-54.jpg" width="720" height="540" loading="lazy" alt="Ο Σχοινιάς από ψηλά" data-alt-en="Schinias from above"></a>
-        <a href="assets/photos/nomad-55.jpg"><img src="assets/thumbs/nomad-55.jpg" width="720" height="480" loading="lazy" alt="Το κρεβάτι στη σκηνή" data-alt-en="The bed in the tent"></a>
-        <a href="assets/photos/nomad-56.jpg"><img src="assets/thumbs/nomad-56.jpg" width="720" height="480" loading="lazy" alt="Κρεβάτια και κλιματιστικό στη σκηνή" data-alt-en="Beds and air conditioning in the tent"></a>
-        <a href="assets/photos/nomad-57.jpg"><img src="assets/thumbs/nomad-57.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή από μέσα" data-alt-en="Inside the tent"></a>
-        <a href="assets/photos/nomad-58.jpg"><img src="assets/thumbs/nomad-58.jpg" width="720" height="480" loading="lazy" alt="Κρεβάτια στο φως της λάμπας" data-alt-en="Beds in lamplight"></a>
-        <a href="assets/photos/nomad-59.jpg"><img src="assets/thumbs/nomad-59.jpg" width="519" height="720" loading="lazy" alt="Δύο μονά κρεβάτια" data-alt-en="Two single beds"></a>
-        <a href="assets/photos/nomad-60.jpg"><img src="assets/thumbs/nomad-60.jpg" width="720" height="480" loading="lazy" alt="Κρεβάτια στη σκηνή" data-alt-en="Beds in the tent"></a>
-        <a href="assets/photos/nomad-61.jpg"><img src="assets/thumbs/nomad-61.jpg" width="480" height="720" loading="lazy" alt="Κρεβάτι με λάμπα" data-alt-en="Bed with a lamp"></a>
-        <a href="assets/photos/nomad-62.jpg"><img src="assets/thumbs/nomad-62.jpg" width="720" height="480" loading="lazy" alt="Λεπτομέρεια από τα κλινοσκεπάσματα" data-alt-en="Bedding detail"></a>
-        <a href="assets/photos/nomad-63.jpg"><img src="assets/thumbs/nomad-63.jpg" width="457" height="720" loading="lazy" alt="Κρεβάτι στο φως της λάμπας" data-alt-en="Bed in lamplight"></a>
-        <a href="assets/photos/nomad-64.jpg"><img src="assets/thumbs/nomad-64.jpg" width="720" height="540" loading="lazy" alt="Κρεβάτια με ριγέ κουβέρτες" data-alt-en="Beds with striped blankets"></a>
-        <a href="assets/photos/nomad-65.jpg"><img src="assets/thumbs/nomad-65.jpg" width="540" height="720" loading="lazy" alt="Η σκηνή με την κουνουπιέρα" data-alt-en="The tent with its canopy"></a>
-        <a href="assets/photos/nomad-66.jpg"><img src="assets/thumbs/nomad-66.jpg" width="720" height="540" loading="lazy" alt="Κρεβάτια, χαλί και λάμπα" data-alt-en="Beds, rug and lamp"></a>
-        <a href="assets/photos/nomad-67.jpg"><img src="assets/thumbs/nomad-67.jpg" width="540" height="720" loading="lazy" alt="Κρεβάτια στη σκηνή με φυσικό φως" data-alt-en="Beds in the tent in daylight"></a>
-        <a href="assets/photos/nomad-68.jpg"><img src="assets/thumbs/nomad-68.jpg" width="540" height="720" loading="lazy" alt="Η είσοδος της σκηνής από μέσα" data-alt-en="The tent entrance from inside"></a>
-        <a href="assets/photos/nomad-69.jpg"><img src="assets/thumbs/nomad-69.jpg" width="720" height="480" loading="lazy" alt="Ο νιπτήρας στο μπάνιο" data-alt-en="The bathroom sink"></a>
-        <a href="assets/photos/nomad-70.jpg"><img src="assets/thumbs/nomad-70.jpg" width="540" height="720" loading="lazy" alt="Η πόρτα του μπάνιου" data-alt-en="The bathroom door"></a>
-        <a href="assets/photos/nomad-72.jpg"><img src="assets/thumbs/nomad-72.jpg" width="540" height="720" loading="lazy" alt="Day bed στη σκιά του Day Bed Lounge" data-alt-en="A day bed in the shade of the Day Bed Lounge"></a>
-        <a href="assets/photos/nomad-74.jpg"><img src="assets/thumbs/nomad-74.jpg" width="540" height="720" loading="lazy" alt="Η είσοδος του Day Bed Lounge το βράδυ" data-alt-en="The entrance to the Day Bed Lounge at night"></a>
+        <a href="assets/photos/nomad-06.jpg"><img src="assets/thumbs/nomad-06.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή φωτισμένη δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-77.jpg"><img src="assets/thumbs/nomad-77.jpg" width="540" height="720" loading="lazy" alt="Η πισίνα με την ομπρέλα και τα πουφ"></a>
+        <a href="assets/photos/nomad-79.jpg"><img src="assets/thumbs/nomad-79.jpg" width="720" height="620" loading="lazy" alt="Η πισίνα ανάμεσα στο πράσινο"></a>
+        <a href="assets/photos/nomad-81.jpg"><img src="assets/thumbs/nomad-81.jpg" width="540" height="720" loading="lazy" alt="Η πισίνα και η υπαίθρια κουζίνα, με το Day Bed Lounge στο βάθος"></a>
+        <a href="assets/photos/nomad-02.jpg"><img src="assets/thumbs/nomad-02.jpg" width="720" height="540" loading="lazy" alt="Η πισίνα από ψηλά"></a>
+        <a href="assets/photos/nomad-07.jpg"><img src="assets/thumbs/nomad-07.jpg" width="720" height="480" loading="lazy" alt="Το εσωτερικό της σκηνής"></a>
+        <a href="assets/photos/nomad-76.jpg"><img src="assets/thumbs/nomad-76.jpg" width="540" height="720" loading="lazy" alt="Φρούτα και κρασί δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-82.jpg"><img src="assets/thumbs/nomad-82.jpg" width="540" height="720" loading="lazy" alt="Πουφ και ομπρέλα δίπλα στο Day Bed Lounge"></a>
+        <a href="assets/photos/nomad-23.jpg"><img src="assets/thumbs/nomad-23.jpg" width="480" height="720" loading="lazy" alt="Η σκηνή και η πισίνα την ημέρα"></a>
+        <a href="assets/photos/nomad-73.jpg"><img src="assets/thumbs/nomad-73.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge το βράδυ, με τα φωτιστικά αναμμένα"></a>
+        <a href="assets/photos/nomad-78.jpg"><img src="assets/thumbs/nomad-78.jpg" width="540" height="720" loading="lazy" alt="Σκυλάκι δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-83.jpg"><img src="assets/thumbs/nomad-83.jpg" width="540" height="720" loading="lazy" alt="Κρασί και φρούτα κάτω από την πέργκολα, με θέα την πισίνα"></a>
+        <a href="assets/photos/nomad-84.jpg"><img src="assets/thumbs/nomad-84.jpg" width="540" height="720" loading="lazy" alt="Ξαπλώστρες ανάμεσα στα φυτά, δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-80.jpg"><img src="assets/thumbs/nomad-80.jpg" width="540" height="720" loading="lazy" alt="Κρασί και φρούτα στην άκρη της πισίνας"></a>
+        <a href="assets/photos/nomad-71.jpg"><img src="assets/thumbs/nomad-71.jpg" width="540" height="720" loading="lazy" alt="Το Day Bed Lounge μέσα στη μέρα, με τα δύο day beds"></a>
+        <a href="assets/photos/nomad-75.jpg"><img src="assets/thumbs/nomad-75.jpg" width="540" height="720" loading="lazy" alt="Θέα από το Day Bed Lounge προς τη φωτισμένη πισίνα"></a>
+        <a href="assets/photos/nomad-04.jpg"><img src="assets/thumbs/nomad-04.jpg" width="720" height="480" loading="lazy" alt="Πισίνα και υπαίθρια κουζίνα το σούρουπο"></a>
+        <a href="assets/photos/nomad-08.jpg"><img src="assets/thumbs/nomad-08.jpg" width="720" height="480" loading="lazy" alt="Τα κρεβάτια της σκηνής"></a>
+        <a href="assets/photos/nomad-14.jpg"><img src="assets/thumbs/nomad-14.jpg" width="720" height="480" loading="lazy" alt="Αιώρα κάτω από την πέργκολα"></a>
+        <a href="assets/photos/nomad-10.jpg"><img src="assets/thumbs/nomad-10.jpg" width="720" height="480" loading="lazy" alt="Το μπάνιο"></a>
+        <a href="assets/photos/nomad-15.jpg"><img src="assets/thumbs/nomad-15.jpg" width="720" height="480" loading="lazy" alt="Αιώρα δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-09.jpg"><img src="assets/thumbs/nomad-09.jpg" width="720" height="480" loading="lazy" alt="Καθιστικό και κρεβάτια στη σκηνή"></a>
+        <a href="assets/photos/nomad-18.jpg"><img src="assets/thumbs/nomad-18.jpg" width="480" height="720" loading="lazy" alt="Τραπεζαρία δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-01.jpg"><img src="assets/thumbs/nomad-01.jpg" width="480" height="720" loading="lazy" alt="Είσοδος με την πινακίδα Nomad Glamping"></a>
+        <a href="assets/photos/nomad-17.jpg"><img src="assets/thumbs/nomad-17.jpg" width="720" height="480" loading="lazy" alt="Ο πάγκος της υπαίθριας κουζίνας"></a>
+        <a href="assets/photos/nomad-11.jpg"><img src="assets/thumbs/nomad-11.jpg" width="480" height="720" loading="lazy" alt="Ντους"></a>
+        <a href="assets/photos/nomad-19.jpg"><img src="assets/thumbs/nomad-19.jpg" width="720" height="480" loading="lazy" alt="Η πισίνα και η πέργκολα"></a>
+        <a href="assets/photos/nomad-16.jpg"><img src="assets/thumbs/nomad-16.jpg" width="480" height="720" loading="lazy" alt="Στην υπαίθρια κουζίνα"></a>
+        <a href="assets/photos/nomad-03.jpg"><img src="assets/thumbs/nomad-03.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή και η πισίνα στο ηλιοβασίλεμα"></a>
+        <a href="assets/photos/nomad-24.jpg"><img src="assets/thumbs/nomad-24.jpg" width="540" height="720" loading="lazy" alt="Δροσερό ποτό στον ήλιο"></a>
+        <a href="assets/photos/nomad-20.jpg"><img src="assets/thumbs/nomad-20.jpg" width="720" height="480" loading="lazy" alt="Υπαίθρια κουζίνα με ψυγείο"></a>
+        <a href="assets/photos/nomad-12.jpg"><img src="assets/thumbs/nomad-12.jpg" width="480" height="720" loading="lazy" alt="Ντους με πετσέτες"></a>
+        <a href="assets/photos/nomad-25.jpg"><img src="assets/thumbs/nomad-25.jpg" width="480" height="720" loading="lazy" alt="Καφές και φρούτα στην κουζίνα"></a>
+        <a href="assets/photos/nomad-21.jpg"><img src="assets/thumbs/nomad-21.jpg" width="480" height="720" loading="lazy" alt="Η κουζίνα κάτω από την πέργκολα"></a>
+        <a href="assets/photos/nomad-28.jpg"><img src="assets/thumbs/nomad-28.jpg" width="480" height="720" loading="lazy" alt="Γραφείο και κλιματιστικό στη σκηνή"></a>
+        <a href="assets/photos/nomad-13.jpg"><img src="assets/thumbs/nomad-13.jpg" width="480" height="720" loading="lazy" alt="Ο χώρος του ντους"></a>
+        <a href="assets/photos/nomad-05.jpg"><img src="assets/thumbs/nomad-05.jpg" width="720" height="480" loading="lazy" alt="Η πινακίδα στην είσοδο"></a>
+        <a href="assets/photos/nomad-30.jpg"><img src="assets/thumbs/nomad-30.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή με την πισίνα"></a>
+        <a href="assets/photos/nomad-35.jpg"><img src="assets/thumbs/nomad-35.jpg" width="720" height="480" loading="lazy" alt="Χαλάρωση δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-36.jpg"><img src="assets/thumbs/nomad-36.jpg" width="540" height="720" loading="lazy" alt="Πισίνα και ξαπλώστρες στο ηλιοβασίλεμα"></a>
+        <a href="assets/photos/nomad-37.jpg"><img src="assets/thumbs/nomad-37.jpg" width="720" height="540" loading="lazy" alt="Κολύμπι στην πισίνα, από ψηλά"></a>
+        <a href="assets/photos/nomad-38.jpg"><img src="assets/thumbs/nomad-38.jpg" width="720" height="540" loading="lazy" alt="Η πισίνα από ψηλά"></a>
+        <a href="assets/photos/nomad-39.jpg"><img src="assets/thumbs/nomad-39.jpg" width="720" height="540" loading="lazy" alt="Η πισίνα από ψηλά, διαγώνια"></a>
+        <a href="assets/photos/nomad-40.jpg"><img src="assets/thumbs/nomad-40.jpg" width="720" height="540" loading="lazy" alt="Σαμπρέλα στην πισίνα, από ψηλά"></a>
+        <a href="assets/photos/nomad-41.jpg"><img src="assets/thumbs/nomad-41.jpg" width="540" height="720" loading="lazy" alt="Σκυλάκι δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-42.jpg"><img src="assets/thumbs/nomad-42.jpg" width="540" height="720" loading="lazy" alt="Σκυλάκι σε μαξιλάρα δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-44.jpg"><img src="assets/thumbs/nomad-44.jpg" width="480" height="720" loading="lazy" alt="Ποτήρι και κεράσια δίπλα στην πισίνα"></a>
+        <a href="assets/photos/nomad-45.jpg"><img src="assets/thumbs/nomad-45.jpg" width="480" height="720" loading="lazy" alt="Φρέσκες ντομάτες"></a>
+        <a href="assets/photos/nomad-46.jpg"><img src="assets/thumbs/nomad-46.jpg" width="480" height="720" loading="lazy" alt="Ο πάγκος της κουζίνας με λάδι και ντομάτες"></a>
+        <a href="assets/photos/nomad-47.jpg"><img src="assets/thumbs/nomad-47.jpg" width="720" height="480" loading="lazy" alt="Η πέργκολα με τα φωτιστικά"></a>
+        <a href="assets/photos/nomad-48.jpg"><img src="assets/thumbs/nomad-48.jpg" width="720" height="480" loading="lazy" alt="Πισίνα και πέργκολα το σούρουπο"></a>
+        <a href="assets/photos/nomad-49.jpg"><img src="assets/thumbs/nomad-49.jpg" width="720" height="480" loading="lazy" alt="Αιώρα και πισίνα το σούρουπο"></a>
+        <a href="assets/photos/nomad-50.jpg"><img src="assets/thumbs/nomad-50.jpg" width="720" height="480" loading="lazy" alt="Η πισίνα το σούρουπο"></a>
+        <a href="assets/photos/nomad-51.jpg"><img src="assets/thumbs/nomad-51.jpg" width="720" height="479" loading="lazy" alt="Η σκηνή φωτισμένη το σούρουπο"></a>
+        <a href="assets/photos/nomad-52.jpg"><img src="assets/thumbs/nomad-52.jpg" width="720" height="480" loading="lazy" alt="Ο χώρος το βράδυ"></a>
+        <a href="assets/photos/nomad-53.jpg"><img src="assets/thumbs/nomad-53.jpg" width="720" height="540" loading="lazy" alt="Η περιοχή από ψηλά"></a>
+        <a href="assets/photos/nomad-54.jpg"><img src="assets/thumbs/nomad-54.jpg" width="720" height="540" loading="lazy" alt="Ο Σχοινιάς από ψηλά"></a>
+        <a href="assets/photos/nomad-55.jpg"><img src="assets/thumbs/nomad-55.jpg" width="720" height="480" loading="lazy" alt="Το κρεβάτι στη σκηνή"></a>
+        <a href="assets/photos/nomad-56.jpg"><img src="assets/thumbs/nomad-56.jpg" width="720" height="480" loading="lazy" alt="Κρεβάτια και κλιματιστικό στη σκηνή"></a>
+        <a href="assets/photos/nomad-57.jpg"><img src="assets/thumbs/nomad-57.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή από μέσα"></a>
+        <a href="assets/photos/nomad-58.jpg"><img src="assets/thumbs/nomad-58.jpg" width="720" height="480" loading="lazy" alt="Κρεβάτια στο φως της λάμπας"></a>
+        <a href="assets/photos/nomad-59.jpg"><img src="assets/thumbs/nomad-59.jpg" width="519" height="720" loading="lazy" alt="Δύο μονά κρεβάτια"></a>
+        <a href="assets/photos/nomad-60.jpg"><img src="assets/thumbs/nomad-60.jpg" width="720" height="480" loading="lazy" alt="Κρεβάτια στη σκηνή"></a>
+        <a href="assets/photos/nomad-61.jpg"><img src="assets/thumbs/nomad-61.jpg" width="480" height="720" loading="lazy" alt="Κρεβάτι με λάμπα"></a>
+        <a href="assets/photos/nomad-62.jpg"><img src="assets/thumbs/nomad-62.jpg" width="720" height="480" loading="lazy" alt="Λεπτομέρεια από τα κλινοσκεπάσματα"></a>
+        <a href="assets/photos/nomad-63.jpg"><img src="assets/thumbs/nomad-63.jpg" width="457" height="720" loading="lazy" alt="Κρεβάτι στο φως της λάμπας"></a>
+        <a href="assets/photos/nomad-64.jpg"><img src="assets/thumbs/nomad-64.jpg" width="720" height="540" loading="lazy" alt="Κρεβάτια με ριγέ κουβέρτες"></a>
+        <a href="assets/photos/nomad-65.jpg"><img src="assets/thumbs/nomad-65.jpg" width="540" height="720" loading="lazy" alt="Η σκηνή με την κουνουπιέρα"></a>
+        <a href="assets/photos/nomad-66.jpg"><img src="assets/thumbs/nomad-66.jpg" width="720" height="540" loading="lazy" alt="Κρεβάτια, χαλί και λάμπα"></a>
+        <a href="assets/photos/nomad-67.jpg"><img src="assets/thumbs/nomad-67.jpg" width="540" height="720" loading="lazy" alt="Κρεβάτια στη σκηνή με φυσικό φως"></a>
+        <a href="assets/photos/nomad-68.jpg"><img src="assets/thumbs/nomad-68.jpg" width="540" height="720" loading="lazy" alt="Η είσοδος της σκηνής από μέσα"></a>
+        <a href="assets/photos/nomad-69.jpg"><img src="assets/thumbs/nomad-69.jpg" width="720" height="480" loading="lazy" alt="Ο νιπτήρας στο μπάνιο"></a>
+        <a href="assets/photos/nomad-70.jpg"><img src="assets/thumbs/nomad-70.jpg" width="540" height="720" loading="lazy" alt="Η πόρτα του μπάνιου"></a>
+        <a href="assets/photos/nomad-72.jpg"><img src="assets/thumbs/nomad-72.jpg" width="540" height="720" loading="lazy" alt="Day bed στη σκιά του Day Bed Lounge"></a>
+        <a href="assets/photos/nomad-74.jpg"><img src="assets/thumbs/nomad-74.jpg" width="540" height="720" loading="lazy" alt="Η είσοδος του Day Bed Lounge το βράδυ"></a>
       </div>
       <div class="center-actions">
         <button class="btn btn-line" id="moreBtn" type="button">Όλες οι φωτογραφίες</button>
@@ -286,151 +307,52 @@
     </section>
 
     <section class="info" id="info">
-      <div class="wrap center-head">
-        <p class="kicker" data-en="Good to know">Καλό να ξέρετε</p>
-        <h2 data-en="Before you arrive">Πριν έρθετε</h2>
-      </div>
-      <div class="wrap">
-        <ul class="info-grid">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="M3 12h11M10 8l4 4-4 4"/></svg>
-            <span class="info-label" data-en="Check-in">Άφιξη</span>
-            <strong data-en="from 15:00">από τις 15:00</strong>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="M10 12h11M17 8l4 4-4 4"/></svg>
-            <span class="info-label" data-en="Check-out">Αναχώρηση</span>
-            <strong data-en="by 12:00">έως τις 12:00</strong>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>
-            <span class="info-label" data-en="Minimum stay">Ελάχιστη διαμονή</span>
-            <strong data-en="2 nights">2 βράδια</strong>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="10" r="1.800"/><circle cx="10" cy="6" r="1.800"/><circle cx="14" cy="6" r="1.800"/><circle cx="18" cy="10" r="1.800"/><path d="M12 11c-3 0-5.500 4-5.500 6.300 0 1.500 1.200 2.200 2.600 2.200 1.200 0 1.800-.700 2.900-.700s1.700.700 2.900.700c1.400 0 2.600-.700 2.600-2.200C17.500 15 15 11 12 11z"/></svg>
-            <span class="info-label" data-en="Pets">Κατοικίδια</span>
-            <strong data-en="Welcome">Ευπρόσδεκτα</strong>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.300"/><path d="M12 8v7M8 10.500l4-1.500 4 1.500M9.500 21l2.500-6 2.500 6"/></svg>
-            <span class="info-label" data-en="Children">Παιδιά</span>
-            <strong data-en="Welcome">Ευπρόσδεκτα</strong>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l-5 7z"/><path d="M12 11v7M8.500 20h7"/><path d="M4 4l16 16"/></svg>
-            <span class="info-label" data-en="Parties &amp; events">Πάρτι & εκδηλώσεις</span>
-            <strong data-en="Not allowed">Δεν επιτρέπονται</strong>
-          </li>
-          <li class="info-wide">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 16V8h3a2.500 2.500 0 0 1 0 5h-3"/></svg>
-            <span class="info-label" data-en="Parking">Πάρκινγκ</span>
-            <strong data-en="Free">Δωρεάν</strong>
-            <p data-en="Plenty of space to park on the street right outside. It's a quiet road with almost no traffic.">Άνετος χώρος για στάθμευση στον δρόμο, ακριβώς έξω από το κατάλυμα. Είναι ήσυχος δρόμος, με σχεδόν καθόλου κίνηση.</p>
-          </li>
-        </ul>
+      <div class="wrap info-grid">
+        <h2>Πριν έρθετε</h2>
+        <dl class="facts">
+          <div><dt>Άφιξη</dt><dd>Από τις 15:00</dd></div>
+          <div><dt>Αναχώρηση</dt><dd>Έως τις 12:00</dd></div>
+          <div><dt>Ελάχιστη διαμονή</dt><dd>2 βράδια</dd></div>
+          <div><dt>Κατοικίδια</dt><dd>Ευπρόσδεκτα</dd></div>
+          <div><dt>Παιδιά</dt><dd>Ευπρόσδεκτα</dd></div>
+          <div><dt>Πάρτι και εκδηλώσεις</dt><dd>Δεν επιτρέπονται</dd></div>
+          <div><dt>Πάρκινγκ</dt><dd>Δωρεάν, στον δρόμο ακριβώς έξω. Είναι ήσυχος, με σχεδόν καθόλου κίνηση.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="avail" id="availability">
-      <div class="wrap center-head">
-        <p class="kicker" data-en="Availability">Διαθεσιμότητα</p>
-        <h2 data-en="Check your dates &amp; send a request">Δείτε τις ημερομηνίες σας και στείλτε αίτημα</h2>
-        <p class="sub" data-en="Pick your arrival and departure date on the calendar. It is updated automatically from our Airbnb and Booking.com calendars.">Διαλέξτε στο ημερολόγιο ημερομηνία άφιξης και αναχώρησης. Ενημερώνεται αυτόματα από τα ημερολόγιά μας στο Airbnb και στο Booking.</p>
-      </div>
-      <div class="wrap cal" id="cal" aria-live="polite">
-        <div class="cal-nav">
-          <button class="cal-btn" id="calPrev" type="button" aria-label="Προηγούμενος μήνας">‹</button>
-          <button class="cal-btn" id="calNext" type="button" aria-label="Επόμενος μήνας">›</button>
-        </div>
-        <div class="cal-months" id="calMonths"></div>
-        <div class="cal-legend">
-          <span><i class="dot dot-free"></i><span data-en="Available">Διαθέσιμο</span></span>
-          <span><i class="dot dot-booked"></i><span data-en="Booked">Κλεισμένο</span></span>
-          <span><i class="dot dot-sel"></i><span data-en="Your dates">Οι ημερομηνίες σας</span></span>
-        </div>
-        <p class="cal-hint" id="calHint" data-en="Tap your arrival date.">Πατήστε την ημερομηνία άφιξης.</p>
-        <p class="cal-empty" id="calEmpty" hidden data-en="The calendar will appear here shortly. Until then, check availability on Airbnb or send us a message.">Το ημερολόγιο θα εμφανιστεί εδώ σύντομα. Μέχρι τότε, δείτε τη διαθεσιμότητα στο Airbnb ή στείλτε μας μήνυμα.</p>
-      </div>
-      <form class="wrap req" id="req" novalidate>
-        <div class="req-dates">
-          <div><span class="req-label" data-en="Arrival">Άφιξη</span><strong id="reqIn">—</strong></div>
-          <div><span class="req-label" data-en="Departure">Αναχώρηση</span><strong id="reqOut">—</strong></div>
-          <div><span class="req-label" data-en="Nights">Βράδια</span><strong id="reqNights">—</strong></div>
-          <button class="req-clear" id="reqClear" type="button" data-en="Clear dates">Καθαρισμός</button>
-        </div>
-        <div class="req-fields">
-          <label><span data-en="Guests">Άτομα</span>
-            <select name="guests" id="reqGuests" required>
-              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
-            </select>
-          </label>
-          <label><span data-en="Full name">Ονοματεπώνυμο</span><input name="name" id="reqName" autocomplete="name" required></label>
-          <label><span data-en="Phone">Τηλέφωνο</span><input name="phone" id="reqPhone" type="tel" autocomplete="tel" required></label>
-          <label><span data-en="Email">Email</span><input name="email" id="reqEmail" type="email" autocomplete="email" required></label>
-          <label class="req-wide"><span data-en="Message (optional)">Μήνυμα (προαιρετικό)</span><textarea name="message" id="reqMsg" rows="3"></textarea></label>
-          <input type="checkbox" name="botcheck" class="req-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        </div>
-        <p class="req-note" data-en="This is a booking request, not a confirmed booking. We will get back to you shortly with availability and the price for your dates.">Το αίτημα δεν αποτελεί επιβεβαιωμένη κράτηση. Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή για τις ημερομηνίες σας.</p>
-        <p class="req-error" id="reqError" role="alert" hidden></p>
-        <div class="center-actions req-actions">
-          <button class="btn btn-solid" id="reqSend" type="submit" data-en="Send request">Αποστολή αιτήματος</button>
-        </div>
-        <div class="req-done" id="reqDone" hidden>
-          <h3 data-en="Thank you!">Ευχαριστούμε!</h3>
-          <p data-en="We have received your request and will get back to you shortly with availability and the price. If WhatsApp opened, just press send there too.">Λάβαμε το αίτημά σας και θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή. Αν άνοιξε το WhatsApp, πατήστε και εκεί αποστολή.</p>
-        </div>
-      </form>
-      <div class="wrap center-actions avail-alt">
-        <span data-en="Or, if you prefer:">Ή, αν προτιμάτε:</span>
-        <a class="btn btn-line" href="https://www.airbnb.co.uk/rooms/936764506014377549" target="_blank" rel="noopener" data-en="Book on Airbnb">Κράτηση στο Airbnb</a>
-        <a class="btn btn-line" href="https://www.booking.com/hotel/gr/nomad-glamping.html" target="_blank" rel="noopener" data-en="Book on Booking.com">Κράτηση στο Booking</a>
-        <a class="btn btn-line btn-wa" data-wa href="https://wa.me/306974046224" target="_blank" rel="noopener" data-en="Ask on WhatsApp">Ρωτήστε στο WhatsApp</a>
+    <section class="band" id="area">
+      <img src="assets/photos/nomad-54.jpg" width="1200" height="900" loading="lazy" alt="Ο Σχοινιάς από ψηλά">
+      <div class="band-copy wrap">
+        <h2>Παραλία, πευκοδάσος, Μαραθώνας</h2>
+        <p>Ο Σχοινιάς έχει μια μεγάλη αμμουδιά με προστατευόμενο πευκοδάσος ακριβώς πίσω της, και ταβέρνες δίπλα στη θάλασσα.</p>
+        <a class="btn btn-white" href="around.html">Δείτε τι υπάρχει κοντά</a>
       </div>
     </section>
 
     <section class="gift" id="gift">
       <div class="wrap gift-grid">
-        <img src="assets/thumbs/nomad-52.jpg" width="720" height="480" loading="lazy" alt="Το Nomad το βράδυ" data-alt-en="Nomad at night">
+        <img src="assets/photos/nomad-52.jpg" width="1200" height="800" loading="lazy" alt="Το Nomad το βράδυ">
         <div class="gift-copy">
-          <p class="kicker" data-en="Gift card">Δωροκάρτα</p>
-          <h2 data-en="Give the gift of an escape">Χαρίστε μια απόδραση</h2>
-          <p data-en="Surprise someone you love with a stay at Nomad: nights under canvas, a private pool and the pine forest of Schinias. Send us a message and we'll arrange the gift card with you.">Κάντε δώρο σε κάποιον που αγαπάτε μια διαμονή στο Nomad: νύχτες κάτω από το πανί, ιδιωτική πισίνα και το πευκοδάσος του Σχοινιά. Στείλτε μας μήνυμα και θα κανονίσουμε μαζί τη δωροκάρτα.</p>
-          <a class="btn btn-solid" data-wa="gift" href="https://wa.me/306974046224" target="_blank" rel="noopener" data-en="Ask for a gift card">Ζητήστε δωροκάρτα</a>
+          <h2>Χαρίστε μια διαμονή</h2>
+          <p>Μια δωροκάρτα για νύχτες στο Nomad. Στείλτε μας μήνυμα και θα την κανονίσουμε μαζί.</p>
+          <a class="btn btn-line" data-wa="gift" href="https://wa.me/306974046224" target="_blank" rel="noopener">Ζητήστε δωροκάρτα</a>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <div class="wrap center-head">
-        <p class="kicker" data-en="Book &amp; questions">Κράτηση &amp; ερωτήσεις</p>
-        <h2 data-en="Book your escape today">Κλείστε την απόδρασή σας σήμερα</h2>
-        <p class="sub" data-en="Our team is dedicated to providing you with an unforgettable glamping experience.">Η ομάδα μας είναι εδώ για να σας προσφέρει μια αξέχαστη εμπειρία glamping.</p>
-      </div>
       <div class="wrap contact-grid">
-        <dl class="details">
-          <div><dt data-en="Phone">Τηλέφωνο</dt><dd><a href="tel:+306974046224">+30 697 404 6224</a></dd></div>
-          <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/306974046224" target="_blank" rel="noopener" data-en="Send a message">Στείλτε μήνυμα</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nomadglampinggr/" target="_blank" rel="noopener">@nomadglampinggr</a></dd></div>
-          <div><dt data-en="Address">Διεύθυνση</dt><dd data-en="Anexartisias 98, Schinias 190 07, Greece">Ανεξαρτησίας 98, Σχοινιάς 190&nbsp;07</dd></div>
-          <div><dt data-en="Reg. no.">ΑΜΑ</dt><dd>00002463229</dd></div>
-          <div><dt data-en="Booking">Κράτηση</dt><dd><a href="https://www.airbnb.co.uk/rooms/936764506014377549" target="_blank" rel="noopener">Airbnb</a> · <a href="https://www.booking.com/hotel/gr/nomad-glamping.html" target="_blank" rel="noopener">Booking.com</a></dd></div>
-        </dl>
-        <div class="contact-actions">
-          <a class="btn btn-solid" href="https://www.airbnb.co.uk/rooms/936764506014377549" target="_blank" rel="noopener" data-en="Availability &amp; booking on Airbnb">Διαθεσιμότητα &amp; κράτηση στο Airbnb</a>
-          <a class="btn btn-solid" href="https://www.booking.com/hotel/gr/nomad-glamping.html" target="_blank" rel="noopener" data-en="Availability &amp; booking on Booking.com">Διαθεσιμότητα &amp; κράτηση στο Booking</a>
-          <a class="btn btn-line btn-wa" data-wa href="https://wa.me/306974046224" target="_blank" rel="noopener" data-en="Message us on WhatsApp">Μήνυμα στο WhatsApp</a>
-          <a class="btn btn-line" href="tel:+306974046224" data-en="Call us">Καλέστε μας</a>
-          <a class="btn btn-line" href="https://www.instagram.com/nomadglampinggr/" target="_blank" rel="noopener" data-en="Follow us on Instagram">Ακολουθήστε μας στο Instagram</a>
+        <div>
+          <h2>Ρωτήστε μας ό,τι θέλετε</h2>
+          <dl class="details">
+            <div><dt>Τηλέφωνο</dt><dd><a href="tel:+306974046224">+30 697 404 6224</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/306974046224" target="_blank" rel="noopener">Στείλτε μήνυμα</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nomadglampinggr/" target="_blank" rel="noopener">@nomadglampinggr</a></dd></div>
+            <div><dt>Διεύθυνση</dt><dd><span>Ανεξαρτησίας 98, Σχοινιάς 190&nbsp;07</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=%CE%91%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%B7%CF%83%CE%AF%CE%B1%CF%82%2098%2C%20%CE%A3%CF%87%CE%BF%CE%B9%CE%BD%CE%B9%CE%AC%CF%82%20190%2007" target="_blank" rel="noopener">Οδηγίες στον χάρτη</a></dd></div>
+          </dl>
         </div>
-      </div>
-
-      <div class="wrap location" id="location">
-        <div class="location-head">
-          <h3 data-en="How to find us">Πού θα μας βρείτε</h3>
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%CE%91%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%B7%CF%83%CE%AF%CE%B1%CF%82%2098%2C%20%CE%A3%CF%87%CE%BF%CE%B9%CE%BD%CE%B9%CE%AC%CF%82%20190%2007" target="_blank" rel="noopener" data-en="Directions on the map →">Οδηγίες στον χάρτη →</a>
-        </div>
-        <div class="map-frame">
+        <div class="map-frame" id="location">
           <iframe src="https://www.google.com/maps?q=%CE%91%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%B7%CF%83%CE%AF%CE%B1%CF%82%2098%2C%20%CE%A3%CF%87%CE%BF%CE%B9%CE%BD%CE%B9%CE%AC%CF%82%20190%2007&amp;hl=el&amp;z=15&amp;output=embed" title="Χάρτης: Nomad Glamping, Ανεξαρτησίας 98, Σχοινιάς" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
@@ -438,22 +360,26 @@
   </main>
 
   <footer class="footer">
-    <a class="wordmark" href="#top">Nomad Glamping</a>
-    <p data-en="Anexartisias 98, Schinias 190 07, Greece">Ανεξαρτησίας 98, Σχοινιάς 190&nbsp;07</p>
+    <p class="wordmark">Nomad Glamping</p>
+    <p>Ανεξαρτησίας 98, Σχοινιάς 190&nbsp;07</p>
     <p><a href="tel:+306974046224">+30 697 404 6224</a></p>
     <p><a class="ig-link" href="https://www.instagram.com/nomadglampinggr/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".900"/></svg>@nomadglampinggr</a></p>
-    <p class="reg" data-en="Property registry no. (AMA) 00002463229">ΑΜΑ (Αριθμός Μητρώου Ακινήτου) 00002463229</p>
+    <p class="reg">ΑΜΑ (Αριθμός Μητρώου Ακινήτου) 00002463229</p>
     <p class="copy">© <span id="year"></span> Nomad Glamping</p>
   </footer>
 
   <dialog class="lightbox" id="lightbox" aria-label="Φωτογραφία">
     <button class="lb-btn lb-close" id="lbClose" aria-label="Κλείσιμο">×</button>
+    <button class="lb-btn lb-play" id="lbPlay" type="button">Παύση</button>
     <button class="lb-btn lb-prev" id="lbPrev" aria-label="Προηγούμενη">‹</button>
     <img id="lbImg" alt="">
     <button class="lb-btn lb-next" id="lbNext" aria-label="Επόμενη">›</button>
     <p id="lbCap"></p>
   </dialog>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20270102b"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/tent.js?v=20270102b"></script>
 </body>
 </html>
