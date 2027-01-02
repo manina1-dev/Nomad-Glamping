@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/photos/nomad-06.jpg">
-  <link rel="stylesheet" href="css/style.css?v=20270102b">
+  <link rel="stylesheet" href="css/style.css?v=20270102d">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Nomad Glamping","url":"https://www.nomadglamping.gr","telephone":"+306974046224","checkinTime":"15:00","checkoutTime":"12:00","petsAllowed":true,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],"sameAs":["https://www.instagram.com/nomadglampinggr/","https://www.airbnb.co.uk/rooms/936764506014377549","https://www.booking.com/hotel/gr/nomad-glamping.html"],"address":{"@type":"PostalAddress","streetAddress":"Anexartisias 98","addressLocality":"Schinias","postalCode":"19007","addressCountry":"GR"}}
   </script>
@@ -223,6 +223,7 @@
     <section class="gallery" id="gallery">
       <div class="wrap sec-head">
         <h2>Μια ματιά στον χώρο</h2>
+        <button class="btn btn-solid tour" id="tourBtn" type="button">Περπατήστε σε όλο τον χώρο<small></small></button>
       </div>
       <div class="grid" id="grid">
         <a href="assets/photos/nomad-06.jpg"><img src="assets/thumbs/nomad-06.jpg" width="720" height="480" loading="lazy" alt="Η σκηνή φωτισμένη δίπλα στην πισίνα"></a>
@@ -371,17 +372,20 @@
     <p class="copy">© <span id="year"></span> Nomad Glamping</p>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Φωτογραφία">
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Κλείσιμο">×</button>
-    <button class="lb-btn lb-play" id="lbPlay" type="button">Παύση</button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Προηγούμενη">‹</button>
-    <img id="lbImg" alt="">
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Επόμενη">›</button>
-    <p id="lbCap"></p>
+  <dialog class="lightbox" id="lightbox" tabindex="-1" aria-label="Φωτογραφίες">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Κλείσιμο">×</button>
+    <div class="lb-stage" id="lbStage"><img alt=""><img alt=""></div>
+    <div class="lb-bar">
+      <button id="lbPrev" type="button" aria-label="Προηγούμενη">‹</button>
+      <button id="lbPlay" type="button">Παύση</button>
+      <button id="lbNext" type="button" aria-label="Επόμενη">›</button>
+      <p id="lbCap"></p>
+    </div>
   </dialog>
 
-  <script src="js/main.js?v=20270102c"></script>
+  <script src="js/main.js?v=20270102d"></script>
   <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/album.js?v=20270102d"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/tent.js?v=20270102b"></script>
 </body>
