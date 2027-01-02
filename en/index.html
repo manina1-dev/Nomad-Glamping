@@ -3,6 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* The page always opens at the top: the browser must not return to where the visitor stopped last time,
+       and section links (#gallery, #contact...) do not stay in the address. */
+    (function () {
+      try {
+        history.scrollRestoration = "manual";
+        var clean = function () { if (location.hash) history.replaceState(null, "", location.pathname + location.search); };
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "reload") clean();
+        addEventListener("load", function () { setTimeout(clean, 1000); });
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a || a.hash.length < 2 || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          location.replace(a.hash);
+          setTimeout(clean, 0);
+        });
+      } catch (e) {}
+    })();
+  </script>
   <title>Nomad Glamping | Tent with private pool in Schinias, near Athens</title>
   <meta name="description" content="One tent in Schinias, Attica, with its own pool, outdoor kitchen and bathroom, for up to 6 guests. No other guests. Check availability and send a request.">
   <meta property="og:title" content="Nomad Glamping | Tent with private pool in Schinias, near Athens">
