@@ -65,87 +65,8 @@ if (moreBtn) moreBtn.addEventListener("click", () => {
   if (!opening) document.getElementById("gallery").scrollIntoView();
 });
 
-/* ---------- Lightbox: the photos move on by themselves; arrows, swipe, a tap on either side of the photo or the keys also change them ---------- */
-const box = document.getElementById("lightbox");
-const boxImg = document.getElementById("lbImg");
-const boxCap = document.getElementById("lbCap");
-const boxPlay = document.getElementById("lbPlay");
-const SLIDE_MS = 2500; // how long each photo stays
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-let current = 0;
-let playing = false;
-let slideTimer = 0;
-
-function queueNext() {
-  clearTimeout(slideTimer);
-  if (playing && box.open && !document.hidden) slideTimer = setTimeout(() => show(current + 1), SLIDE_MS);
-}
-function setPlaying(on) {
-  playing = on;
-  box.classList.toggle("playing", on);
-  boxPlay.textContent = on ? (lang === "el" ? "Παύση" : "Pause") : (lang === "el" ? "Αυτόματα" : "Play");
-  queueNext();
-}
-function show(i) {
-  clearTimeout(slideTimer);
-  const n = current = (i + shots.length) % shots.length;
-  const thumb = shots[n].querySelector("img");
-  const put = () => {
-    if (n !== current) return; // another photo was chosen while this one was loading
-    boxImg.src = shots[n].href;
-    boxImg.alt = thumb.alt;
-    boxCap.textContent = `${thumb.alt} · ${n + 1} / ${shots.length}`;
-    if (!calm.matches && boxImg.animate) boxImg.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
-    new Image().src = shots[(n + 1) % shots.length].href; // have the next one ready
-    queueNext();
-  };
-  const ready = new Image();
-  ready.onload = ready.onerror = put;
-  ready.src = shots[n].href;
-}
-function openBox(i) {
-  boxImg.removeAttribute("src");
-  boxCap.textContent = "";
-  box.showModal();
-  setPlaying(!calm.matches);
-  show(i);
-}
-shots.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); openBox(i); }));
-extraShots.forEach((a) => a.addEventListener("click", (e) => {
-  const i = shots.findIndex((s) => s.getAttribute("href") === a.getAttribute("href"));
-  if (i < 0 || !box) return;
-  e.preventDefault();
-  openBox(i);
-}));
-document.getElementById("lbPrev")?.addEventListener("click", () => show(current - 1));
-document.getElementById("lbNext")?.addEventListener("click", () => show(current + 1));
-document.getElementById("lbClose")?.addEventListener("click", () => box.close());
-boxPlay?.addEventListener("click", () => setPlaying(!playing));
-box?.addEventListener("close", () => clearTimeout(slideTimer));
-if (box) document.addEventListener("visibilitychange", queueNext);
-
-let touchX = null;
-let swiped = false;
-box?.addEventListener("touchstart", (e) => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; swiped = false; }, { passive: true });
-box?.addEventListener("touchend", (e) => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 35) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
-  touchX = null;
-});
-box?.addEventListener("click", (e) => {
-  if (swiped) { swiped = false; return; }
-  if (e.target === boxImg) show(current + (e.clientX < window.innerWidth / 2 ? -1 : 1));
-  else if (e.target === box) box.close();
-});
-
 document.addEventListener("keydown", (e) => {
-  if (box && box.open) {
-    if (e.key === "ArrowLeft") show(current - 1);
-    if (e.key === "ArrowRight") show(current + 1);
-  } else if (e.key === "Escape" && !menu.hidden) {
-    setMenu(false);
-  }
+  if (e.key === "Escape" && !menu.hidden) setMenu(false);
 });
 
 /* ---------- Reveal on scroll ---------- */
