@@ -70,7 +70,7 @@ const box = document.getElementById("lightbox");
 const boxImg = document.getElementById("lbImg");
 const boxCap = document.getElementById("lbCap");
 const boxPlay = document.getElementById("lbPlay");
-const SLIDE_MS = 4000; // how long each photo stays
+const SLIDE_MS = 2500; // how long each photo stays
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 let current = 0;
 let playing = false;
@@ -95,7 +95,7 @@ function show(i) {
     boxImg.src = shots[n].href;
     boxImg.alt = thumb.alt;
     boxCap.textContent = `${thumb.alt} · ${n + 1} / ${shots.length}`;
-    if (!calm.matches && boxImg.animate) boxImg.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+    if (!calm.matches && boxImg.animate) boxImg.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
     new Image().src = shots[(n + 1) % shots.length].href; // have the next one ready
     queueNext();
   };
